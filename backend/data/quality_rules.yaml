@@ -1,0 +1,36 @@
+- id: R1
+  if: {warning_sign: true}
+  recommend: ask_expert
+  reply_ar: "اعزل الكمية دي وما تخلطها مع الباقي، واسأل خبير قبل البيع."
+  sources: [team suggestion]
+  status: draft
+- id: R2
+  if: {mixed_types: true}
+  recommend: separate_types
+  reply_ar: "افصل الهشاب من الطلح. الخلط بقلل الجودة."
+  sources: [EAC, PROTA]
+  status: draft
+- id: R3
+  if: {not_dry: true}
+  recommend: dry_longer
+  reply_ar: "جففه في الضل، في مكان مهوّي وفوق فرشة نضيفة بعيد من التراب، أسبوعين على الأقل."
+  sources: [EAC]
+  status: draft
+- id: R4
+  if: {dirty: true}
+  recommend: clean
+  reply_ar: "نضفه من القشر والرمل والأوساخ."
+  sources: [EAC, PROTA]
+  status: draft
+- id: R5
+  if: {bad_storage: true}
+  recommend: improve_storage
+  reply_ar: "انقله لشوالات نضيفة بتهوّي، وارفعها من الأرض في مكان ناشف."
+  sources: [EAC, PROTA]
+  status: draft
+- id: R6
+  if: {}
+  recommend: sort_and_store
+  reply_ar: "ما ظهرت مشكلة واضحة من إجاباتك. افرزه حسب الحجم واللون، وخزنه في مكان ناشف."
+  sources: [EAC, PROTA]
+  status: draft
