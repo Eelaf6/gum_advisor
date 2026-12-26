@@ -6,6 +6,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from app.llm import ask_gemini
+from app.price_chat import answer_price_question, is_price_question
 from app.prices import latest_price, load_prices, price_reply
 from app.quality import check_batch
 
@@ -50,9 +51,12 @@ def get_latest_price(gum_type: Literal["hashab", "talha"]):
 
 @app.post("/api/chat")
 def chat(body: ChatMessage):
+    if is_price_question(body.message):
+        reply = answer_price_question(body.message, today=date.today())
+        return {"type": "price", "reply": reply, "notice": None}
     try:
         reply = ask_gemini(body.message)
     except Exception:
         logging.exception("Gemini request failed")
         raise HTTPException(503, "المساعد غير متاح الآن. حاول مرة أخرى بعد قليل.")
-    return {"reply": reply, "notice": NOTICE}
+    return {"type": "advice", "reply": reply, "notice": NOTICE}
