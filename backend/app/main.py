@@ -1,6 +1,10 @@
+from datetime import date
+from typing import Literal
+
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+from app.prices import latest_price, load_prices, price_reply
 from app.quality import check_batch
 
 app = FastAPI(title="Gum Arabic Advisor")
@@ -30,3 +34,9 @@ def quality_check(answers: BatchAnswers):
         "reply": rule["reply_ar"],
         "notice": NOTICE,
     }
+
+
+@app.get("/api/prices/latest")
+def get_latest_price(gum_type: Literal["hashab", "talha"]):
+    price = latest_price(load_prices(), gum_type, "el_obeid")
+    return {"price": price, "reply": price_reply(price, today=date.today())}
