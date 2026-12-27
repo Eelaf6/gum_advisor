@@ -1,25 +1,9 @@
-import { useRef, useState } from 'react'
 import { FiPlusCircle, FiUpload } from 'react-icons/fi'
 import { HiCamera } from 'react-icons/hi2'
 import { IoChatbubbleEllipses } from 'react-icons/io5'
+import { Link } from 'react-router-dom'
 
 function ContributeSection() {
-  const fileInputRef = useRef<HTMLInputElement>(null)
-  const [uploadedPreviews, setUploadedPreviews] = useState<string[]>([])
-
-  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const files = e.target.files
-    if (!files || files.length === 0) return
-
-    const newUrls = Array.from(files).map((file) => URL.createObjectURL(file))
-    setUploadedPreviews((prev) => [...prev, ...newUrls])
-    e.target.value = ''
-  }
-
-  function openFilePicker() {
-    fileInputRef.current?.click()
-  }
-
   return (
     <section
       id="contribute"
@@ -42,9 +26,6 @@ function ContributeSection() {
             alt="Sudanese gum arabic held in hands"
             className="h-full w-full object-cover lg:absolute lg:inset-0"
           />
-          <span className="absolute bottom-4 left-4 hidden rounded-full bg-black/55 px-3.5 py-1.5 text-xs text-white/90 md:inline-block">
-            Sudanese gum arabic · Photo: MOHAMEDOSMAN27, CC BY-SA 4.0
-          </span>
         </div>
 
         {/* Quick action buttons on mobile */}
@@ -57,14 +38,13 @@ function ContributeSection() {
             <span>Share a price in chat</span>
           </a>
 
-          <button
-            type="button"
-            onClick={openFilePicker}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#dfdacf] bg-white px-6 py-3.5 text-[15px] font-semibold text-[#14221b] transition-colors hover:bg-[#f4f1e8]"
+          <Link
+            to="/contribute?tab=photo"
+            className="flex w-full items-center justify-center gap-2 rounded-full border border-[#dfdacf] bg-white px-6 py-3.5 text-[15px] font-semibold text-[#14221b] transition-colors hover:bg-[#f4f1e8]"
           >
             <HiCamera className="h-4 w-4" />
             <span>Send photos</span>
-          </button>
+          </Link>
         </div>
 
         {/* Detailed cards on tablet/desktop */}
@@ -124,42 +104,22 @@ function ContributeSection() {
                   className="h-16 w-16 rounded-2xl border border-[#e5e2d9] object-cover"
                 />
 
-                {uploadedPreviews.map((url, index) => (
-                  <img
-                    key={url}
-                    src={url}
-                    alt={`Uploaded gum sample ${index + 1}`}
-                    className="h-16 w-16 rounded-2xl border border-[#e5e2d9] object-cover"
-                  />
-                ))}
-
-                <button
-                  type="button"
-                  onClick={openFilePicker}
+                <Link
+                  to="/contribute?tab=photo"
                   aria-label="Add gum photo"
-                  className="flex h-16 w-16 cursor-pointer items-center justify-center rounded-2xl border border-dashed border-[#c7c2b6] text-[#666d68] transition-colors hover:border-forest hover:text-forest"
+                  className="flex h-16 w-16 items-center justify-center rounded-2xl border border-dashed border-[#c7c2b6] text-[#666d68] transition-colors hover:border-forest hover:text-forest"
                 >
                   <FiPlusCircle className="h-5 w-5" />
-                </button>
+                </Link>
               </div>
 
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                multiple
-                onChange={handleFileChange}
-                className="hidden"
-              />
-
-              <button
-                type="button"
-                onClick={openFilePicker}
-                className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#dfdacf] bg-white px-5 py-2.5 text-sm font-semibold text-[#14221b] transition-colors hover:bg-[#f4f1e8]"
+              <Link
+                to="/contribute?tab=photo"
+                className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#dfdacf] bg-white px-5 py-2.5 text-sm font-semibold text-[#14221b] transition-colors hover:bg-[#f4f1e8]"
               >
                 <FiUpload className="h-4 w-4" />
                 <span>Upload photos</span>
-              </button>
+              </Link>
             </div>
           </div>
         </div>

@@ -1,12 +1,13 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 type Language = 'en' | 'ar'
 
 const footerLinks = [
-  { label: 'Prices', href: '#prices' },
-  { label: 'How it works', href: '#how-it-works' },
-  { label: 'Contribute', href: '#contribute' },
-  { label: 'About', href: '#about' },
+  { label: 'Prices', to: '/prices' },
+  { label: 'How it works', to: '/#how-it-works' },
+  { label: 'Contribute', to: '/contribute' },
+  { label: 'About', to: '/#about' },
 ]
 
 function Footer() {
@@ -17,7 +18,7 @@ function Footer() {
       <div className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-8 lg:px-24">
         {/* Brand, links, and language toggle */}
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-          <a href="#home" className="flex shrink-0 items-center gap-2">
+          <Link to="/" className="flex shrink-0 items-center gap-2">
             <img
               src="/favicon.png"
               alt="GumChainAI logo"
@@ -26,17 +27,17 @@ function Footer() {
             <span className="text-[19px] font-bold tracking-tight text-forest">
               GumChain<span className="text-gold">AI</span>
             </span>
-          </a>
+          </Link>
 
           <ul className="flex flex-wrap items-center gap-6 sm:gap-8">
             {footerLinks.map((link) => (
               <li key={link.label}>
-                <a
-                  href={link.href}
+                <Link
+                  to={link.to}
                   className="text-[15px] font-medium text-[#1b2e26] transition-colors hover:text-gold-hover"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

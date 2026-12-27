@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { FiArrowRight, FiArrowUp } from 'react-icons/fi'
 import { HiOutlineChartBar, HiOutlineShieldCheck } from 'react-icons/hi2'
+import { Link } from 'react-router-dom'
 
 type TimeRange = '7d' | '30d' | '90d'
 
@@ -323,13 +324,13 @@ function LatestPricesSection() {
           <p className="text-sm text-[#5e6560]">
             Hashab and Talha in four markets, with weekly trends.
           </p>
-          <a
-            href="#prices"
+          <Link
+            to="/prices"
             className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#dfdacf] bg-white px-5 py-2.5 text-sm font-semibold text-[#14221b] transition-colors hover:bg-[#f4f1e8]"
           >
             <span>See all prices</span>
             <FiArrowRight className="h-4 w-4" />
-          </a>
+          </Link>
         </div>
       </div>
     </section>
