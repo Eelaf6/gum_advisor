@@ -1,85 +1,86 @@
-import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
-type Language = 'en' | 'ar'
-
 const footerLinks = [
-  { label: 'Prices', to: '/prices' },
-  { label: 'How it works', to: '/#how-it-works' },
-  { label: 'Contribute', to: '/contribute' },
-  { label: 'About', to: '/#about' },
+  { key: 'footer.prices', to: '/prices' },
+  { key: 'footer.howItWorks', to: '/how-it-works' },
+  { key: 'footer.contribute', to: '/contribute' },
+  { key: 'footer.about', to: '/about' },
 ]
 
 function Footer() {
-  const [language, setLanguage] = useState<Language>('en')
+  const { t, i18n } = useTranslation()
+  const isArabic = i18n.resolvedLanguage === 'ar'
 
   return (
     <footer className="w-full border-t border-[#e5e2d9] bg-[#FAF8F1] text-[#14221b]">
-      <div className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-8 lg:px-24">
+      <div className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-8 sm:py-12 lg:px-24">
         {/* Brand, links, and language toggle */}
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+        <div className="flex flex-col items-center gap-5 text-center md:flex-row md:justify-between md:gap-6 md:text-start">
           <Link to="/" className="flex shrink-0 items-center gap-2">
             <img
               src="/favicon.png"
-              alt="GumChainAI logo"
+              alt={t('footer.logoAlt')}
               className="h-8 w-8 object-contain"
             />
-            <span className="text-[19px] font-bold tracking-tight text-forest">
+            <span
+              dir="ltr"
+              className="font-brand text-[19px] font-bold tracking-tight text-forest"
+            >
               GumChain<span className="text-gold">AI</span>
             </span>
           </Link>
 
-          <ul className="flex flex-wrap items-center gap-6 sm:gap-8">
+          <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 md:gap-8">
             {footerLinks.map((link) => (
-              <li key={link.label}>
+              <li key={link.to}>
                 <Link
                   to={link.to}
-                  className="text-[15px] font-medium text-[#1b2e26] transition-colors hover:text-gold-hover"
+                  className="text-[14px] font-medium text-[#1b2e26] transition-colors hover:text-gold-hover md:text-[15px]"
                 >
-                  {link.label}
+                  {t(link.key)}
                 </Link>
               </li>
             ))}
           </ul>
 
-          <div className="hidden items-center gap-2.5 rounded-full border border-[#dfdacf] bg-white/60 px-4 py-1.5 text-sm md:flex">
+          <div className="flex items-center gap-2.5 rounded-full border border-[#dfdacf] bg-white/60 px-3.5 py-1 text-xs md:px-4 md:py-1.5 md:text-sm">
             <button
               type="button"
-              onClick={() => setLanguage('en')}
-              className={`cursor-pointer transition-colors ${
-                language === 'en'
-                  ? 'font-bold text-forest'
-                  : 'font-normal text-gray-500 hover:text-forest'
-              }`}
+              onClick={() => i18n.changeLanguage('en')}
+              className={`cursor-pointer transition-colors ${!isArabic
+                ? 'font-bold text-forest'
+                : 'font-normal text-gray-500 hover:text-forest'
+                }`}
             >
-              EN
+              {t('common.en')}
             </button>
-            <span className="h-4 w-px bg-gray-300" aria-hidden="true" />
+            <span className="h-3.5 w-px bg-gray-300 md:h-4" aria-hidden="true" />
             <button
               type="button"
-              onClick={() => setLanguage('ar')}
-              className={`cursor-pointer transition-colors ${
-                language === 'ar'
-                  ? 'font-bold text-forest'
-                  : 'font-normal text-gray-500 hover:text-forest'
-              }`}
+              onClick={() => i18n.changeLanguage('ar')}
+              className={`cursor-pointer transition-colors ${isArabic
+                ? 'font-bold text-forest'
+                : 'font-normal text-gray-500 hover:text-forest'
+                }`}
             >
-              عربي
+              {t('common.ar')}
             </button>
           </div>
         </div>
 
         {/* Contact email and copyright */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 text-xs text-[#666d68] md:flex-row md:items-center">
+        <div className="mt-6 flex flex-col items-center justify-between gap-1.5 border-t border-[#e5e2d9] pt-4 text-center text-xs text-[#666d68] md:mt-10 md:flex-row md:border-t-0 md:pt-0 md:text-start">
           <p>
             <a
-              href="mailto:gumchanai@gmail.com"
+              href="mailto:gumchain@gmail.com"
+              dir="ltr"
               className="transition-colors hover:text-forest"
             >
-              gumchanai@gmail.com
+              gumchain@gmail.com
             </a>
           </p>
-          <p>© {new Date().getFullYear()} GumChainAI. All rights reserved.</p>
+          <p>{t('footer.copyright', { year: new Date().getFullYear() })}</p>
         </div>
       </div>
     </footer>

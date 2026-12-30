@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { FiArrowRight, FiArrowUp } from 'react-icons/fi'
 import { HiOutlineChartBar, HiOutlineShieldCheck } from 'react-icons/hi2'
 import { Link } from 'react-router-dom'
@@ -6,95 +7,105 @@ import { Link } from 'react-router-dom'
 type TimeRange = '7d' | '30d' | '90d'
 
 interface PriceRangeData {
-  label: string
-  periodText: string
   averagePrice: number
   sampleOffer: number
-  changeText: string
   minOffer: number
   maxOffer: number
   fairLow: number
   fairHigh: number
-  bars: { label: string; value: number }[]
+  bars: { unit: 'day' | 'week' | 'month' | 'now'; num?: number; value: number }[]
 }
 
 const priceDataByRange: Record<TimeRange, PriceRangeData> = {
   '7d': {
-    label: '7 days',
-    periodText: 'last 7 days',
     averagePrice: 188000,
     sampleOffer: 188000,
-    changeText: '1.8% vs last week',
     minOffer: 165000,
     maxOffer: 210000,
     fairLow: 180000,
     fairHigh: 196000,
     bars: [
-      { label: 'D1', value: 180000 },
-      { label: 'D2', value: 182000 },
-      { label: 'D3', value: 181000 },
-      { label: 'D4', value: 184000 },
-      { label: 'D5', value: 185000 },
-      { label: 'D6', value: 187000 },
-      { label: 'Now', value: 188000 },
+      { unit: 'day', num: 1, value: 180000 },
+      { unit: 'day', num: 2, value: 182000 },
+      { unit: 'day', num: 3, value: 181000 },
+      { unit: 'day', num: 4, value: 184000 },
+      { unit: 'day', num: 5, value: 185000 },
+      { unit: 'day', num: 6, value: 187000 },
+      { unit: 'now', value: 188000 },
     ],
   },
   '30d': {
-    label: '30 days',
-    periodText: 'last 30 days',
     averagePrice: 185000,
     sampleOffer: 190000,
-    changeText: '3.2% vs last month',
     minOffer: 160000,
     maxOffer: 210000,
     fairLow: 176500,
     fairHigh: 193500,
     bars: [
-      { label: 'W1', value: 168000 },
-      { label: 'W2', value: 171000 },
-      { label: 'W3', value: 169000 },
-      { label: 'W4', value: 173000 },
-      { label: 'W5', value: 172000 },
-      { label: 'W6', value: 176000 },
-      { label: 'W7', value: 178000 },
-      { label: 'W8', value: 175000 },
-      { label: 'W9', value: 181000 },
-      { label: 'Now', value: 185000 },
+      { unit: 'week', num: 1, value: 168000 },
+      { unit: 'week', num: 2, value: 171000 },
+      { unit: 'week', num: 3, value: 169000 },
+      { unit: 'week', num: 4, value: 173000 },
+      { unit: 'week', num: 5, value: 172000 },
+      { unit: 'week', num: 6, value: 176000 },
+      { unit: 'week', num: 7, value: 178000 },
+      { unit: 'week', num: 8, value: 175000 },
+      { unit: 'week', num: 9, value: 181000 },
+      { unit: 'now', value: 185000 },
     ],
   },
   '90d': {
-    label: '90 days',
-    periodText: 'last 90 days',
     averagePrice: 179000,
     sampleOffer: 182000,
-    changeText: '6.4% vs 3 months ago',
     minOffer: 155000,
     maxOffer: 210000,
     fairLow: 173000,
     fairHigh: 192000,
     bars: [
-      { label: 'M1', value: 162000 },
-      { label: 'M2', value: 165000 },
-      { label: 'M3', value: 168000 },
-      { label: 'M4', value: 170000 },
-      { label: 'M5', value: 173000 },
-      { label: 'M6', value: 176000 },
-      { label: 'M7', value: 179000 },
-      { label: 'M8', value: 182000 },
-      { label: 'M9', value: 184000 },
-      { label: 'Now', value: 185000 },
+      { unit: 'month', num: 1, value: 162000 },
+      { unit: 'month', num: 2, value: 165000 },
+      { unit: 'month', num: 3, value: 168000 },
+      { unit: 'month', num: 4, value: 170000 },
+      { unit: 'month', num: 5, value: 173000 },
+      { unit: 'month', num: 6, value: 176000 },
+      { unit: 'month', num: 7, value: 179000 },
+      { unit: 'month', num: 8, value: 182000 },
+      { unit: 'month', num: 9, value: 184000 },
+      { unit: 'now', value: 185000 },
     ],
   },
 }
 
 const marketRows = [
-  { grade: 'Hashab, cleaned', meta: 'El Obeid · 6 reports', price: '185,000' },
-  { grade: 'Hashab, raw', meta: 'El Obeid · 4 reports', price: '148,000' },
-  { grade: 'Hashab, cleaned', meta: 'Bara · 3 reports', price: '170,000' },
-  { grade: 'Talha', meta: 'Um Rawaba · 2 reports', price: '99,000' },
+  {
+    gradeKey: 'common.products.hashabCleaned',
+    marketKey: 'common.markets.elObeid',
+    count: 6,
+    price: '185,000',
+  },
+  {
+    gradeKey: 'common.products.hashabRaw',
+    marketKey: 'common.markets.elObeid',
+    count: 4,
+    price: '148,000',
+  },
+  {
+    gradeKey: 'common.products.hashabCleaned',
+    marketKey: 'common.markets.bara',
+    count: 3,
+    price: '170,000',
+  },
+  {
+    gradeKey: 'common.products.talha',
+    marketKey: 'common.markets.ummRawaba',
+    count: 2,
+    price: '99,000',
+  },
 ]
 
 function LatestPricesSection() {
+  const { t, i18n } = useTranslation()
+  const isRtl = i18n.resolvedLanguage === 'ar'
   const [selectedRange, setSelectedRange] = useState<TimeRange>('30d')
   const [meterVisible, setMeterVisible] = useState(false)
   const meterRef = useRef<HTMLDivElement>(null)
@@ -139,10 +150,16 @@ function LatestPricesSection() {
     offerPrice,
     currentData.fairLow,
     currentData.fairHigh,
+    t,
   )
 
   const maxBarValue = Math.max(...currentData.bars.map((b) => b.value))
   const minBarValue = Math.min(...currentData.bars.map((b) => b.value)) - 12000
+
+  function getBarLabel(bar: PriceRangeData['bars'][number]) {
+    if (bar.unit === 'now') return t('latestPrices.axis.now')
+    return `${t(`latestPrices.axis.${bar.unit}`)}${bar.num}`
+  }
 
   return (
     <section
@@ -154,10 +171,10 @@ function LatestPricesSection() {
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-[26px] font-bold tracking-tight text-[#14221b] sm:text-[42px]">
-              Latest prices
+              {t('latestPrices.heading')}
             </h2>
             <p className="mt-1.5 text-[13px] text-[#666d68] sm:mt-2 sm:text-sm">
-              Hashab, cleaned, El Obeid market. Demo data until reports go live.
+              {t('latestPrices.subtitle')}
             </p>
           </div>
 
@@ -175,7 +192,7 @@ function LatestPricesSection() {
                       : 'text-[#5e6560] hover:text-[#14221b]'
                   }`}
                 >
-                  {priceDataByRange[rangeKey].label}
+                  {t(`latestPrices.ranges.${rangeKey}`)}
                 </button>
               )
             })}
@@ -188,7 +205,11 @@ function LatestPricesSection() {
             <div>
               <p className="flex items-center gap-2 text-xs font-medium text-[#666d68]">
                 <HiOutlineChartBar className="hidden h-4 w-4 text-[#7c837e] md:inline" />
-                <span>Average price, {currentData.periodText}</span>
+                <span>
+                  {t('latestPrices.averageLabel', {
+                    period: t(`latestPrices.periods.${selectedRange}`),
+                  })}
+                </span>
               </p>
 
               <div className="mt-3 flex flex-wrap items-baseline gap-2.5 sm:mt-4 sm:gap-3">
@@ -196,17 +217,18 @@ function LatestPricesSection() {
                   {currentData.averagePrice.toLocaleString()}
                 </span>
                 <span className="text-xs text-[#666d68] sm:text-sm">
-                  SDG / qantar
+                  {t('latestPrices.unit')}
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#dff3e7] px-3 py-1 text-xs font-medium text-[#187948]">
                   <FiArrowUp className="h-3 w-3" />
-                  {currentData.changeText}
+                  {t(`latestPrices.changes.${selectedRange}`)}
                 </span>
               </div>
             </div>
 
             <div className="mt-10 hidden h-44 items-end justify-between gap-2 sm:gap-3 md:flex">
               {currentData.bars.map((bar, index) => {
+                const label = getBarLabel(bar)
                 const isLast = index === currentData.bars.length - 1
                 const heightPercent =
                   ((bar.value - minBarValue) / (maxBarValue - minBarValue)) *
@@ -215,9 +237,9 @@ function LatestPricesSection() {
 
                 return (
                   <div
-                    key={bar.label}
+                    key={label}
                     className="group flex h-full flex-1 flex-col items-center justify-end gap-2.5"
-                    title={`${bar.label}: ${bar.value.toLocaleString()} SDG`}
+                    title={`${label}: ${bar.value.toLocaleString()} ${t('common.sdg')}`}
                   >
                     <div
                       className={`w-full rounded-t-lg transition-all duration-300 ${
@@ -234,7 +256,7 @@ function LatestPricesSection() {
                           : 'text-[#7a817c]'
                       }`}
                     >
-                      {bar.label}
+                      {label}
                     </span>
                   </div>
                 )
@@ -246,14 +268,19 @@ function LatestPricesSection() {
           <div className="divide-y divide-[#ece9e0] rounded-3xl border border-[#e5e2d9] bg-white px-6 py-2 md:hidden">
             {marketRows.map((row) => (
               <div
-                key={`${row.grade}-${row.meta}`}
+                key={`${row.gradeKey}-${row.marketKey}`}
                 className="flex items-center justify-between py-4"
               >
                 <div>
                   <p className="text-[15px] font-bold text-[#14221b]">
-                    {row.grade}
+                    {t(row.gradeKey)}
                   </p>
-                  <p className="mt-0.5 text-xs text-[#666d68]">{row.meta}</p>
+                  <p className="mt-0.5 text-xs text-[#666d68]">
+                    {t('latestPrices.mobileMeta', {
+                      market: t(row.marketKey),
+                      count: row.count,
+                    })}
+                  </p>
                 </div>
                 <span className="text-[15px] font-bold text-[#14221b]">
                   {row.price}
@@ -269,13 +296,12 @@ function LatestPricesSection() {
           >
             <p className="flex items-center justify-center gap-2 text-xs font-medium text-[#666d68]">
               <HiOutlineShieldCheck className="h-4 w-4 text-[#7c837e]" />
-              <span>Is this offer fair?</span>
+              <span>{t('latestPrices.isOfferFair')}</span>
             </p>
 
-            {/* Semicircle Gauge Meter */}
-            <div className="mt-6 flex flex-col items-center">
+            {/* Semicircle Gauge Meter (kept LTR so arc angles match min left -> max right) */}
+            <div dir="ltr" className="mt-6 flex flex-col items-center">
               <div className="relative h-32 w-64">
-                {/* Clip only the arc so the needle pivot circle stays unclipped */}
                 <div className="h-32 w-64 overflow-hidden">
                   <div
                     className="relative h-64 w-64 rounded-full"
@@ -284,7 +310,6 @@ function LatestPricesSection() {
                         'conic-gradient(from -90deg at 50% 50%, #efd6a1 0deg 58deg, #ffffff 58deg 62deg, #bfe3cd 62deg 118deg, #ffffff 118deg 122deg, #efd6a1 122deg 180deg, transparent 180deg)',
                     }}
                   >
-                    {/* Inner white cutout */}
                     <div className="absolute inset-6 rounded-full bg-white" />
                   </div>
                 </div>
@@ -301,7 +326,7 @@ function LatestPricesSection() {
 
               {/* Offer price readout + status */}
               <p className="mt-8 text-[30px] font-bold tracking-tight text-[#14221b]">
-                {offerPrice.toLocaleString()} SDG
+                {offerPrice.toLocaleString()} {t('common.sdg')}
               </p>
 
               <span
@@ -312,7 +337,10 @@ function LatestPricesSection() {
             </div>
 
             {/* Min and max range labels */}
-            <div className="mt-4 flex items-center justify-between px-4 text-xs text-[#666d68]">
+            <div
+              dir="ltr"
+              className="mt-4 flex items-center justify-between px-4 text-xs text-[#666d68]"
+            >
               <span>{currentData.minOffer.toLocaleString()}</span>
               <span>{currentData.maxOffer.toLocaleString()}</span>
             </div>
@@ -322,14 +350,16 @@ function LatestPricesSection() {
         {/* Link bar (tablet/desktop) */}
         <div className="mt-6 hidden flex-col items-start justify-between gap-4 rounded-2xl border border-[#e5e2d9] bg-white px-7 py-5 sm:flex-row sm:items-center md:flex">
           <p className="text-sm text-[#5e6560]">
-            Hashab and Talha in four markets, with weekly trends.
+            {t('latestPrices.linkBarText')}
           </p>
           <Link
             to="/prices"
             className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#dfdacf] bg-white px-5 py-2.5 text-sm font-semibold text-[#14221b] transition-colors hover:bg-[#f4f1e8]"
           >
-            <span>See all prices</span>
-            <FiArrowRight className="h-4 w-4" />
+            <span>{t('latestPrices.seeAllPrices')}</span>
+            <FiArrowRight
+              className={`h-4 w-4 ${isRtl ? '-scale-x-100' : ''}`}
+            />
           </Link>
         </div>
       </div>
@@ -337,21 +367,26 @@ function LatestPricesSection() {
   )
 }
 
-function getOfferStatus(price: number, fairLow: number, fairHigh: number) {
+function getOfferStatus(
+  price: number,
+  fairLow: number,
+  fairHigh: number,
+  t: (key: string) => string,
+) {
   if (price < fairLow) {
     return {
-      label: 'Below usual range',
+      label: t('latestPrices.status.below'),
       badgeClass: 'bg-[#faebd0] text-[#9b6412]',
     }
   }
   if (price > fairHigh) {
     return {
-      label: 'Above usual range',
+      label: t('latestPrices.status.above'),
       badgeClass: 'bg-[#faebd0] text-[#9b6412]',
     }
   }
   return {
-    label: 'Fair: inside the usual range',
+    label: t('latestPrices.status.fair'),
     badgeClass: 'bg-[#dff3e7] text-[#187948]',
   }
 }

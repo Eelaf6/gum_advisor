@@ -1,5 +1,5 @@
-import { FiDollarSign } from 'react-icons/fi'
-import { HiOutlineMicrophone, HiOutlinePhoto } from 'react-icons/hi2'
+import { useTranslation } from 'react-i18next'
+import { LuCamera, LuMic, LuTag } from 'react-icons/lu'
 import { useSearchParams } from 'react-router-dom'
 import Footer from '../layout/Footer'
 import Navbar from '../layout/Navbar'
@@ -9,14 +9,14 @@ import VoiceTab from './VoiceTab'
 
 type ContributeTab = 'photo' | 'voice' | 'price'
 
-const tabs: { id: ContributeTab; label: string; icon: typeof HiOutlinePhoto }[] =
-  [
-    { id: 'photo', label: 'Photo', icon: HiOutlinePhoto },
-    { id: 'voice', label: 'Voice', icon: HiOutlineMicrophone },
-    { id: 'price', label: 'Price', icon: FiDollarSign },
-  ]
+const tabs: { id: ContributeTab; labelKey: string; icon: typeof LuCamera }[] = [
+  { id: 'photo', labelKey: 'contributePage.tabs.photo', icon: LuCamera },
+  { id: 'voice', labelKey: 'contributePage.tabs.voice', icon: LuMic },
+  { id: 'price', labelKey: 'contributePage.tabs.price', icon: LuTag },
+]
 
 function ContributePage() {
+  const { t } = useTranslation()
   const [searchParams, setSearchParams] = useSearchParams()
   const tabParam = searchParams.get('tab')
 
@@ -32,30 +32,32 @@ function ContributePage() {
       <Navbar isOverlay={false} />
 
       <main className="mx-auto w-full max-w-[1440px] px-4 pb-16 pt-6 sm:px-8 sm:pb-20 sm:pt-10 lg:px-24">
-        {/* Page header with sample bark photo */}
-        <div className="flex flex-col justify-between gap-5 sm:gap-8 lg:flex-row lg:items-center">
-          <div className="lg:max-w-[520px]">
-            <h1 className="text-[28px] font-bold leading-[1.12] tracking-tight text-[#14221b] sm:text-[38px] lg:text-[48px]">
-              Contribute to GumChainAI
+        {/* Page header with sample gum arabic photo */}
+        <div className="flex flex-col justify-between gap-5 sm:gap-8 lg:flex-row lg:items-center lg:gap-12">
+          <div className="lg:max-w-[620px]">
+            <h1 className="text-[28px] font-bold leading-[1.12] tracking-tight text-forest sm:text-[38px] lg:text-[46px]">
+              {t('contributePage.titleStart')}{' '}
+              <span dir="ltr" className="text-[#a66c2e]">
+                {t('contributePage.titleBrand')}
+              </span>
             </h1>
-            <p className="mt-2 text-xs leading-relaxed text-[#5e6560] sm:mt-3 sm:text-[15px]">
-              Help build an open, graded photo set, train quality models, and
-              track verified market prices. No account needed.
+            <p className="mt-2.5 max-w-[520px] text-xs leading-relaxed text-[#5e6560] sm:mt-3 sm:text-[15px] lg:text-base">
+              {t('contributePage.subtitle')}
             </p>
           </div>
 
-          <div className="relative h-[170px] w-full shrink-0 overflow-hidden rounded-2xl sm:h-[190px] sm:rounded-3xl lg:w-[400px]">
+          <div className="relative h-[170px] w-full shrink-0 overflow-hidden rounded-2xl border border-[#e5e2d9] sm:h-[190px] sm:rounded-3xl lg:h-[210px] lg:w-[460px]">
             <img
               src="/images/gum4.jpeg"
-              alt="Gum arabic on acacia bark"
-              className="h-full w-full object-cover"
+              alt={t('contributePage.photoAlt')}
+              className="h-full w-full object-cover object-[50%_55%]"
             />
           </div>
         </div>
 
         <hr className="mt-6 border-[#e5e2d9] sm:mt-8" />
 
-        {/* Photo / Voice / Price switcher (full width on mobile, centered pill on desktop) */}
+        {/* Photo / Voice / Price switcher */}
         <div className="my-6 flex justify-center sm:my-8">
           <div className="grid w-full grid-cols-3 items-center gap-1 rounded-full border border-[#dfdacf] bg-white p-1 shadow-xs sm:inline-flex sm:w-auto sm:gap-1.5 sm:p-1.5">
             {tabs.map((tab) => {
@@ -73,7 +75,7 @@ function ContributePage() {
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                  <span>{tab.label}</span>
+                  <span>{t(tab.labelKey)}</span>
                 </button>
               )
             })}

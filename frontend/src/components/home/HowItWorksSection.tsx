@@ -1,66 +1,23 @@
-import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { IconType } from 'react-icons'
 import { HiPencilSquare } from 'react-icons/hi2'
 import { IoChatbubbleEllipses, IoPricetag } from 'react-icons/io5'
 
 interface Step {
   number: string
-  title: string
-  description: string
+  key: 'ask' | 'price' | 'share'
   icon: IconType
-  preview: ReactNode
 }
 
 const steps: Step[] = [
-  {
-    number: '01',
-    title: 'Ask',
-    description: 'Type in Arabic or English, like a message to a friend.',
-    icon: IoChatbubbleEllipses,
-    preview: (
-      <div className="mt-7 hidden justify-end rounded-2xl bg-[#f7f5ee] px-4 py-3 md:flex">
-        <span
-          dir="rtl"
-          className="rounded-full border border-[#e6e3da] bg-white px-4 py-1.5 text-sm text-[#1a2821]"
-        >
-          سعر الهشاب اليوم؟
-        </span>
-      </div>
-    ),
-  },
-  {
-    number: '02',
-    title: 'Get a checked price',
-    description: 'From approved reports, with the date and count.',
-    icon: IoPricetag,
-    preview: (
-      <div className="mt-7 hidden items-center justify-between gap-2 rounded-2xl bg-[#f7f5ee] px-4 py-3.5 text-sm md:flex">
-        <p className="text-[#666d68]">
-          <span className="font-bold text-[#14221b]">185,000 SDG</span> / qantar
-        </p>
-        <span className="shrink-0 rounded-full bg-[#dff3e7] px-3 py-1 text-xs font-medium text-[#187948]">
-          6 reports
-        </span>
-      </div>
-    ),
-  },
-  {
-    number: '03',
-    title: 'Share what you see',
-    description: 'Send a sale price or a photo. A reviewer checks it first.',
-    icon: HiPencilSquare,
-    preview: (
-      <div className="mt-7 hidden items-center justify-between gap-2 rounded-2xl bg-[#f7f5ee] px-4 py-3.5 text-sm md:flex">
-        <span className="font-medium text-[#1a2821]">Talha · Bara</span>
-        <span className="shrink-0 rounded-full bg-[#faebd0] px-3 py-1 text-xs font-medium text-[#a46f1a]">
-          Pending review
-        </span>
-      </div>
-    ),
-  },
+  { number: '01', key: 'ask', icon: IoChatbubbleEllipses },
+  { number: '02', key: 'price', icon: IoPricetag },
+  { number: '03', key: 'share', icon: HiPencilSquare },
 ]
 
 function HowItWorksSection() {
+  const { t } = useTranslation()
+
   return (
     <section
       id="how-it-works"
@@ -68,7 +25,7 @@ function HowItWorksSection() {
     >
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-24">
         <h2 className="text-[26px] font-bold tracking-tight text-[#14221b] sm:text-[42px]">
-          How it works
+          {t('howItWorksSection.heading')}
         </h2>
 
         <div className="mt-6 grid grid-cols-1 gap-4 md:mt-10 md:grid-cols-3 md:gap-6">
@@ -92,15 +49,46 @@ function HowItWorksSection() {
 
                   <div>
                     <h3 className="text-[16px] font-bold text-[#14221b] sm:text-[18px] md:mt-8 md:text-[19px]">
-                      {step.title}
+                      {t(`howItWorksSection.steps.${step.key}.title`)}
                     </h3>
                     <p className="mt-1 text-[13px] leading-relaxed text-[#5e6560] sm:text-[14px] md:mt-2">
-                      {step.description}
+                      {t(`howItWorksSection.steps.${step.key}.description`)}
                     </p>
                   </div>
                 </div>
 
-                {step.preview}
+                {step.key === 'ask' && (
+                  <div className="mt-7 hidden justify-end rounded-2xl bg-[#f7f5ee] px-4 py-3 md:flex">
+                    <span className="rounded-full border border-[#e6e3da] bg-white px-4 py-1.5 text-sm text-[#1a2821]">
+                      {t('howItWorksSection.previews.sampleQuestion')}
+                    </span>
+                  </div>
+                )}
+
+                {step.key === 'price' && (
+                  <div className="mt-7 hidden items-center justify-between gap-2 rounded-2xl bg-[#f7f5ee] px-4 py-3.5 text-sm md:flex">
+                    <p className="text-[#666d68]">
+                      <span className="font-bold text-[#14221b]">
+                        185,000 {t('common.sdg')}
+                      </span>{' '}
+                      {t('howItWorksSection.previews.perQantar')}
+                    </p>
+                    <span className="shrink-0 rounded-full bg-[#dff3e7] px-3 py-1 text-xs font-medium text-[#187948]">
+                      {t('howItWorksSection.previews.reports')}
+                    </span>
+                  </div>
+                )}
+
+                {step.key === 'share' && (
+                  <div className="mt-7 hidden items-center justify-between gap-2 rounded-2xl bg-[#f7f5ee] px-4 py-3.5 text-sm md:flex">
+                    <span className="font-medium text-[#1a2821]">
+                      {t('howItWorksSection.previews.talhaBara')}
+                    </span>
+                    <span className="shrink-0 rounded-full bg-[#faebd0] px-3 py-1 text-xs font-medium text-[#a46f1a]">
+                      {t('howItWorksSection.previews.pendingReview')}
+                    </span>
+                  </div>
+                )}
               </div>
             )
           })}

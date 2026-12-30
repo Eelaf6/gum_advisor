@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { IconType } from 'react-icons'
 import { FiArrowLeft, FiArrowRight } from 'react-icons/fi'
 import { HiDevicePhoneMobile } from 'react-icons/hi2'
@@ -7,47 +8,20 @@ import { LuAward } from 'react-icons/lu'
 
 interface InsightSlide {
   id: string
-  title: string
-  quote: string
-  speaker: string
+  key: 'independent' | 'quality' | 'fresh' | 'anyPhone'
   icon: IconType
 }
 
 const slides: InsightSlide[] = [
-  {
-    id: '01 / 04',
-    title: 'An independent price',
-    quote: '“I need a price I can check before the buyer makes the first offer.”',
-    speaker: 'Gum arabic producer',
-    icon: IoChatbubbleEllipses,
-  },
-  {
-    id: '02 / 04',
-    title: 'Quality sets the price',
-    quote:
-      '“Clean, well-sorted hashab should never be priced the same as mixed gum.”',
-    speaker: 'El Obeid trader',
-    icon: LuAward,
-  },
-  {
-    id: '03 / 04',
-    title: 'Fresh, local numbers',
-    quote:
-      '“A price from two weeks ago doesn’t help when the market shifts every few days.”',
-    speaker: 'Local collector',
-    icon: IoPricetag,
-  },
-  {
-    id: '04 / 04',
-    title: 'Works on any phone',
-    quote:
-      '“Not everyone in the village has a smartphone or steady internet.”',
-    speaker: 'Village producer',
-    icon: HiDevicePhoneMobile,
-  },
+  { id: '01 / 04', key: 'independent', icon: IoChatbubbleEllipses },
+  { id: '02 / 04', key: 'quality', icon: LuAward },
+  { id: '03 / 04', key: 'fresh', icon: IoPricetag },
+  { id: '04 / 04', key: 'anyPhone', icon: HiDevicePhoneMobile },
 ]
 
 function InsightsCarouselSection() {
+  const { t, i18n } = useTranslation()
+  const isRtl = i18n.resolvedLanguage === 'ar'
   const [activeIndex, setActiveIndex] = useState(0)
 
   function handlePrev() {
@@ -65,14 +39,13 @@ function InsightsCarouselSection() {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-[26px] font-bold tracking-tight text-[#14221b] sm:text-[42px]">
-              Built around what people{' '}
+              {t('insights.heading')}{' '}
               <span className="font-serif text-[30px] font-medium italic text-[#b5872f] sm:text-[48px]">
-                actually need.
+                {t('insights.headingHighlight')}
               </span>
             </h2>
             <p className="mt-2 text-[13px] text-[#666d68] sm:text-sm">
-              Illustrative examples based on our survey findings, not direct
-              quotes.
+              {t('insights.subtitle')}
             </p>
           </div>
 
@@ -80,30 +53,36 @@ function InsightsCarouselSection() {
             <button
               type="button"
               onClick={handlePrev}
-              aria-label="Previous insight"
+              aria-label={t('insights.prevAria')}
               className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#dfdacf] bg-white text-[#14221b] transition-colors hover:bg-[#f4f1e8]"
             >
-              <FiArrowLeft className="h-4 w-4" />
+              <FiArrowLeft
+                className={`h-4 w-4 ${isRtl ? '-scale-x-100' : ''}`}
+              />
             </button>
             <button
               type="button"
               onClick={handleNext}
-              aria-label="Next insight"
+              aria-label={t('insights.nextAria')}
               className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#dfdacf] bg-white text-[#14221b] transition-colors hover:bg-[#f4f1e8]"
             >
-              <FiArrowRight className="h-4 w-4" />
+              <FiArrowRight
+                className={`h-4 w-4 ${isRtl ? '-scale-x-100' : ''}`}
+              />
             </button>
           </div>
         </div>
       </div>
 
-      {/* Slide track (left-aligned with the container, next card peeks on the right) */}
-      <div className="mx-auto mt-6 w-full max-w-[1440px] pl-4 sm:mt-10 sm:pl-8 lg:pl-24">
-        <div className="overflow-hidden pr-4 sm:pr-0">
+      {/* Slide track (start-aligned with the container, next card peeks on the end side) */}
+      <div className="mx-auto mt-6 w-full max-w-[1440px] ps-4 sm:mt-10 sm:ps-8 lg:ps-24">
+        <div className="overflow-hidden pe-4 sm:pe-0">
           <div
             className="flex gap-6 transition-transform duration-500 ease-out [--slide-step:calc(100%+1.5rem)] lg:[--slide-step:calc(74%+1.5rem)]"
             style={{
-              transform: `translateX(calc(-${activeIndex} * var(--slide-step)))`,
+              transform: isRtl
+                ? `translateX(calc(${activeIndex} * var(--slide-step)))`
+                : `translateX(calc(-${activeIndex} * var(--slide-step)))`,
             }}
           >
             {slides.map((slide, index) => {
@@ -126,10 +105,10 @@ function InsightsCarouselSection() {
 
                     <div className="sm:mt-10">
                       <p className="text-[11px] font-medium text-[#4a3812] sm:text-xs">
-                        Research insight
+                        {t('insights.researchInsight')}
                       </p>
                       <h3 className="mt-0.5 text-[16px] font-bold leading-snug text-[#18221d] sm:mt-1 sm:text-[22px]">
-                        {slide.title}
+                        {t(`insights.slides.${slide.key}.title`)}
                       </h3>
                     </div>
                   </div>
@@ -139,17 +118,17 @@ function InsightsCarouselSection() {
                     <div>
                       <p className="flex items-center gap-2.5 text-xs font-medium text-[#666d68]">
                         <span className="h-px w-5 bg-[#e2ac45]" />
-                        What we heard
+                        {t('insights.whatWeHeard')}
                       </p>
 
                       <blockquote className="mt-3 text-[15px] font-semibold leading-snug tracking-tight text-[#14221b] sm:mt-5 sm:text-[26px]">
-                        {slide.quote}
+                        {t(`insights.slides.${slide.key}.quote`)}
                       </blockquote>
                     </div>
 
                     <div className="mt-5 flex items-center justify-between border-t border-[#ece9e0] pt-3 text-xs text-[#666d68] sm:mt-8 sm:pt-4">
-                      <span>{slide.speaker}</span>
-                      <span>{slide.id}</span>
+                      <span>{t(`insights.slides.${slide.key}.speaker`)}</span>
+                      <span dir="ltr">{slide.id}</span>
                     </div>
                   </div>
                 </article>
@@ -159,13 +138,13 @@ function InsightsCarouselSection() {
         </div>
 
         {/* Slide dots */}
-        <div className="mt-8 flex items-center justify-center gap-2 pr-4 sm:pr-8 lg:pr-24">
+        <div className="mt-8 flex items-center justify-center gap-2 pe-4 sm:pe-8 lg:pe-24">
           {slides.map((slide, index) => (
             <button
               key={slide.id}
               type="button"
               onClick={() => setActiveIndex(index)}
-              aria-label={`Show insight ${index + 1}`}
+              aria-label={t('insights.dotAria', { num: index + 1 })}
               className={`h-1 cursor-pointer rounded-full transition-all duration-300 ${
                 index === activeIndex
                   ? 'w-8 bg-forest'

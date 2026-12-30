@@ -1,24 +1,27 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { HiOutlineLockClosed } from 'react-icons/hi2'
 
-const markets = ['El Obeid', 'Bara', 'Umm Rawaba', 'En Nahud', 'Other']
+const marketKeys = ['elObeid', 'bara', 'ummRawaba', 'enNahud', 'other'] as const
 
 function PriceTab() {
-  const [market, setMarket] = useState('El Obeid')
+  const { t } = useTranslation()
+  const [market, setMarket] = useState('elObeid')
   const [saleDate, setSaleDate] = useState('2026-12-21')
-  const [gumType, setGumType] = useState('Hashab')
-  const [condition, setCondition] = useState('Cleaned')
+  const [gumType, setGumType] = useState('hashab')
+  const [condition, setCondition] = useState('cleaned')
   const [price, setPrice] = useState('182,000')
-  const [unit, setUnit] = useState<'SDG / qantar' | 'SDG total batch'>(
-    'SDG / qantar',
-  )
+  const [unit, setUnit] = useState<'qantar' | 'batch'>('qantar')
   const [quantity, setQuantity] = useState('')
-  const [saleType, setSaleType] = useState('Sold')
+  const [saleType, setSaleType] = useState('sold')
   const [name, setName] = useState('')
   const [notes, setNotes] = useState('')
   const [phone, setPhone] = useState('+249')
   const [canContact, setCanContact] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+
+  const unitLabel =
+    unit === 'qantar' ? t('common.sdgPerQantar') : t('common.sdgTotalBatch')
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -38,22 +41,22 @@ function PriceTab() {
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-forest text-xs text-white">
               1
             </span>
-            <span>Market and date</span>
+            <span>{t('priceTab.step1')}</span>
           </h2>
 
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-[#14221b]">
-                Market or place
+                {t('priceTab.market')}
               </label>
               <select
                 value={market}
                 onChange={(e) => setMarket(e.target.value)}
                 className="w-full rounded-xl border border-[#dfdacf] bg-white px-3.5 py-2.5 text-sm text-[#14221b] focus:outline-none focus:ring-2 focus:ring-forest/30"
               >
-                {markets.map((m) => (
-                  <option key={m} value={m}>
-                    {m}
+                {marketKeys.map((key) => (
+                  <option key={key} value={key}>
+                    {t(`common.markets.${key}`)}
                   </option>
                 ))}
               </select>
@@ -61,7 +64,7 @@ function PriceTab() {
 
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-[#14221b]">
-                Date of sale or offer
+                {t('priceTab.saleDate')}
               </label>
               <input
                 type="date"
@@ -79,27 +82,26 @@ function PriceTab() {
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-forest text-xs text-white">
               2
             </span>
-            <span>Gum details and price</span>
+            <span>{t('priceTab.step2')}</span>
           </h2>
 
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
             <div>
               <p className="mb-2 text-xs font-semibold text-[#14221b]">
-                Gum type
+                {t('priceTab.gumType')}
               </p>
               <div className="flex flex-wrap gap-2">
-                {['Hashab', 'Talha'].map((opt) => (
+                {(['hashab', 'talha'] as const).map((opt) => (
                   <button
                     key={opt}
                     type="button"
                     onClick={() => setGumType(opt)}
-                    className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium transition-colors ${
-                      gumType === opt
-                        ? 'border-forest bg-forest text-white'
-                        : 'border-[#dfdacf] bg-white text-[#37423c] hover:border-forest'
-                    }`}
+                    className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium transition-colors ${gumType === opt
+                      ? 'border-forest bg-forest text-white'
+                      : 'border-[#dfdacf] bg-white text-[#37423c] hover:border-forest'
+                      }`}
                   >
-                    {opt}
+                    {t(`common.gumTypes.${opt}`)}
                   </button>
                 ))}
               </div>
@@ -107,21 +109,20 @@ function PriceTab() {
 
             <div>
               <p className="mb-2 text-xs font-semibold text-[#14221b]">
-                Condition
+                {t('priceTab.condition')}
               </p>
               <div className="flex flex-wrap gap-2">
-                {['Cleaned', 'Partly', 'Raw'].map((opt) => (
+                {(['cleaned', 'partly', 'raw'] as const).map((opt) => (
                   <button
                     key={opt}
                     type="button"
                     onClick={() => setCondition(opt)}
-                    className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium transition-colors ${
-                      condition === opt
-                        ? 'border-forest bg-forest text-white'
-                        : 'border-[#dfdacf] bg-white text-[#37423c] hover:border-forest'
-                    }`}
+                    className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium transition-colors ${condition === opt
+                      ? 'border-forest bg-forest text-white'
+                      : 'border-[#dfdacf] bg-white text-[#37423c] hover:border-forest'
+                      }`}
                   >
-                    {opt}
+                    {t(`common.conditions.${opt}`)}
                   </button>
                 ))}
               </div>
@@ -131,48 +132,51 @@ function PriceTab() {
           <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-[#14221b]">
-                Price got or offered
+                {t('priceTab.priceLabel')}
               </label>
-              <div className="flex items-center rounded-xl border border-[#dfdacf] px-3.5 py-2.5">
+              <div className="flex items-center gap-2 rounded-xl border border-[#dfdacf] px-3.5 py-2.5">
                 <input
                   type="text"
+                  dir="ltr"
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
-                  className="w-full text-sm text-[#14221b] focus:outline-none"
+                  className="w-full text-sm text-[#14221b] focus:outline-none rtl:text-right"
                 />
-                <span className="shrink-0 text-xs text-[#666d68]">{unit}</span>
+                <span className="shrink-0 text-xs text-[#666d68]">
+                  {unitLabel}
+                </span>
               </div>
             </div>
 
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-[#14221b]">
-                Unit
+                {t('priceTab.unitLabel')}
               </label>
               <select
                 value={unit}
                 onChange={(e) =>
-                  setUnit(
-                    e.target.value as 'SDG / qantar' | 'SDG total batch',
-                  )
+                  setUnit(e.target.value as 'qantar' | 'batch')
                 }
                 className="w-full rounded-xl border border-[#dfdacf] bg-white px-3.5 py-2.5 text-sm text-[#14221b] focus:outline-none focus:ring-2 focus:ring-forest/30"
               >
-                <option value="SDG / qantar">SDG / qantar</option>
-                <option value="SDG total batch">SDG total batch</option>
+                <option value="qantar">{t('common.sdgPerQantar')}</option>
+                <option value="batch">{t('common.sdgTotalBatch')}</option>
               </select>
             </div>
           </div>
 
           <div className="mt-4">
             <label className="mb-1.5 block text-xs font-semibold text-[#14221b]">
-              Quantity / Amount{' '}
-              <span className="font-normal text-[#666d68]">(optional)</span>
+              {t('priceTab.quantityLabel')}{' '}
+              <span className="font-normal text-[#666d68]">
+                {t('common.optional')}
+              </span>
             </label>
             <input
               type="text"
               value={quantity}
               onChange={(e) => setQuantity(e.target.value)}
-              placeholder="e.g., 25 qantars or 1.2 tons"
+              placeholder={t('priceTab.quantityPlaceholder')}
               className="w-full rounded-xl border border-[#dfdacf] px-3.5 py-2.5 text-sm text-[#14221b] placeholder:text-[#8c928e] focus:outline-none focus:ring-2 focus:ring-forest/30"
             />
           </div>
@@ -184,27 +188,26 @@ function PriceTab() {
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-forest text-xs text-white">
               3
             </span>
-            <span>Source &amp; optional details</span>
+            <span>{t('priceTab.step3')}</span>
           </h2>
 
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <p className="mb-2 text-xs font-semibold text-[#14221b]">
-                Sale type
+                {t('priceTab.saleType')}
               </p>
               <div className="flex flex-wrap gap-2">
-                {['Sold', 'Offered price'].map((opt) => (
+                {(['sold', 'offered'] as const).map((opt) => (
                   <button
                     key={opt}
                     type="button"
                     onClick={() => setSaleType(opt)}
-                    className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium transition-colors ${
-                      saleType === opt
-                        ? 'border-forest bg-forest text-white'
-                        : 'border-[#dfdacf] bg-white text-[#37423c] hover:border-forest'
-                    }`}
+                    className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium transition-colors ${saleType === opt
+                      ? 'border-forest bg-forest text-white'
+                      : 'border-[#dfdacf] bg-white text-[#37423c] hover:border-forest'
+                      }`}
                   >
-                    {opt}
+                    {t(`priceTab.saleTypeOpts.${opt}`)}
                   </button>
                 ))}
               </div>
@@ -212,14 +215,16 @@ function PriceTab() {
 
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-[#14221b]">
-                Your name{' '}
-                <span className="font-normal text-[#666d68]">(optional)</span>
+                {t('priceTab.nameLabel')}{' '}
+                <span className="font-normal text-[#666d68]">
+                  {t('common.optional')}
+                </span>
               </label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="So we can credit you"
+                placeholder={t('priceTab.namePlaceholder')}
                 className="w-full rounded-xl border border-[#dfdacf] px-3.5 py-2.5 text-sm text-[#14221b] placeholder:text-[#8c928e] focus:outline-none focus:ring-2 focus:ring-forest/30"
               />
             </div>
@@ -227,14 +232,16 @@ function PriceTab() {
 
           <div className="mt-4">
             <label className="mb-1.5 block text-xs font-semibold text-[#14221b]">
-              Notes or place of sale{' '}
-              <span className="font-normal text-[#666d68]">(optional)</span>
+              {t('priceTab.notesLabel')}{' '}
+              <span className="font-normal text-[#666d68]">
+                {t('common.optional')}
+              </span>
             </label>
             <textarea
               rows={2}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="e.g., sold at El Obeid auction, clean batch, dry"
+              placeholder={t('priceTab.notesPlaceholder')}
               className="w-full rounded-xl border border-[#dfdacf] px-3.5 py-2.5 text-sm text-[#14221b] placeholder:text-[#8c928e] focus:outline-none focus:ring-2 focus:ring-forest/30"
             />
           </div>
@@ -242,14 +249,17 @@ function PriceTab() {
           <div className="mt-4 grid grid-cols-1 items-start gap-3 sm:grid-cols-2 sm:items-end sm:gap-4">
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-[#14221b]">
-                Phone or WhatsApp{' '}
-                <span className="font-normal text-[#666d68]">(optional)</span>
+                {t('priceTab.phoneLabel')}{' '}
+                <span className="font-normal text-[#666d68]">
+                  {t('common.optional')}
+                </span>
               </label>
               <input
                 type="tel"
+                dir="ltr"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full rounded-xl border border-[#dfdacf] px-3.5 py-2.5 text-sm text-[#14221b] focus:outline-none focus:ring-2 focus:ring-forest/30"
+                className="w-full rounded-xl border border-[#dfdacf] px-3.5 py-2.5 text-left text-sm text-[#14221b] focus:outline-none focus:ring-2 focus:ring-forest/30"
               />
             </div>
 
@@ -260,21 +270,21 @@ function PriceTab() {
                 onChange={(e) => setCanContact(e.target.checked)}
                 className="h-4 w-4 rounded accent-forest"
               />
-              <span>You can contact me to verify this price.</span>
+              <span>{t('priceTab.canContact')}</span>
             </label>
           </div>
         </div>
 
         {submitted ? (
           <p className="rounded-2xl bg-[#dff3e7] px-5 py-3.5 text-sm font-medium text-[#187948]">
-            Thank you! Your price report has been sent for review.
+            {t('priceTab.success')}
           </p>
         ) : (
           <button
             type="submit"
             className="w-full cursor-pointer rounded-full bg-forest px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest-dark sm:w-auto"
           >
-            Submit price for review →
+            {t('priceTab.submit')}
           </button>
         )}
       </form>
@@ -283,34 +293,29 @@ function PriceTab() {
       <aside className="space-y-4 lg:col-span-4">
         <div className="rounded-3xl border border-[#e5e2d9] bg-white p-6">
           <h3 className="text-[15px] font-bold text-[#14221b]">
-            How prices are verified
+            {t('priceTab.howVerifiedTitle')}
           </h3>
           <p className="mt-2 text-xs leading-relaxed text-[#5e6560]">
-            All submitted prices go to a human reviewer at the market. Approved
-            prices are added to the official database. The AI never guesses or
-            generates prices.
+            {t('priceTab.howVerifiedBody')}
           </p>
         </div>
 
         <div className="rounded-3xl border border-[#e5e2d9] bg-white p-6">
           <h3 className="text-[15px] font-bold text-[#14221b]">
-            Recent reference
+            {t('priceTab.referenceTitle')}
           </h3>
           <p className="mt-2 text-xs leading-relaxed text-[#5e6560]">
-            El Obeid Hashab was 180,000–185,000 SDG/qantar on 21 Dec. Reporting
-            prices helps fellow producers negotiate fairly.
+            {t('priceTab.referenceBody')}
           </p>
         </div>
 
         <div className="rounded-3xl border border-[#ecd9ad] bg-[#faebd0]/70 p-6">
           <h3 className="flex items-center gap-2 text-[15px] font-bold text-[#14221b]">
             <HiOutlineLockClosed className="h-4 w-4 text-[#9b6412]" />
-            <span>Your privacy</span>
+            <span>{t('priceTab.privacyTitle')}</span>
           </h3>
           <p className="mt-2 text-xs leading-relaxed text-[#5e523a]">
-            No account needed. Your phone number is only used by the review team
-            if verification is needed. It is never shared or shown to the
-            public.
+            {t('priceTab.privacyBody')}
           </p>
         </div>
       </aside>

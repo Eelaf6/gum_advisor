@@ -6,12 +6,27 @@
   --color-gold: #e7b64c;
   --color-gold-hover: #d9a53b;
 
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-en: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-en);
   --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-arabic: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+html[lang="ar"] {
+  --font-sans: var(--font-arabic);
+  --font-serif: var(--font-arabic);
+}
+
+html[lang="ar"] .font-serif {
+  font-style: normal;
+}
+
+.font-brand {
+  font-family: var(--font-en);
 }
 
 body {
@@ -20,4 +35,11 @@ body {
   background-color: var(--color-forest);
   color: #ffffff;
   -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
