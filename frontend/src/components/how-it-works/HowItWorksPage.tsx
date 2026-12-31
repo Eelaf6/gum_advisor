@@ -27,23 +27,28 @@ function HowItWorksPage() {
     <div className="min-h-screen bg-[#FAF8F1] text-[#14221b]">
       <Navbar isOverlay={false} />
 
-      <main className="mx-auto w-full max-w-[1440px] px-4 pb-10 pt-5 sm:px-8 sm:pb-16 sm:pt-12 lg:px-24">
+      <main className="mx-auto w-full max-w-[1440px] px-4 pb-20 pt-7 sm:px-8 sm:pb-16 sm:pt-12 lg:px-24">
         {/* Page header */}
         <section>
-          <h1 className="text-[26px] font-bold leading-[1.14] tracking-tight text-forest sm:text-[40px] lg:text-[46px]">
-            {t('howItWorksPage.titlePrefix')}
-            <span className="text-[#a66c2e]">
-              {t('howItWorksPage.titleBrandSuffix')}
+          <h1 className="text-[26px] font-bold leading-[1.2] tracking-tight text-forest sm:text-[40px] lg:text-[46px]">
+            {t('howItWorksPage.titlePrefix')}{' '}
+            <span dir="ltr" className="font-brand inline-block">
+              GumChain
+              <span className="text-[#a66c2e]">
+                {t('howItWorksPage.titleBrandSuffix')}
+              </span>
             </span>
-            {!isRtl && ` ${t('howItWorksPage.titleEnd')}`}
+            {isRtl ? '؟' : ` ${t('howItWorksPage.titleEnd')}?`}
           </h1>
-          <p className="mt-2 max-w-[600px] text-[13px] leading-relaxed text-[#5e6560] sm:mt-3 sm:text-[15px] lg:text-base">
+          <p className="mt-3 max-w-[820px] text-[13.5px] leading-[1.8] text-[#5e6560] sm:mt-4 sm:text-[15.5px] lg:text-base">
             {t('howItWorksPage.subtitle')}
           </p>
         </section>
 
+        <hr className="mt-8 border-[#e5e2d9] sm:mt-10" />
+
         {/* Three core steps */}
-        <section className="mt-8 sm:mt-14">
+        <section className="mt-8 sm:mt-10">
           <h2 className="text-[18px] font-bold tracking-tight text-[#14221b] sm:text-[24px]">
             {t('howItWorksPage.coreStepsTitle')}
           </h2>
@@ -186,7 +191,7 @@ function HowItWorksPage() {
         </section>
 
         {/* Behind the scenes */}
-        <section className="mt-10 sm:mt-16">
+        <section className="mt-14 border-t border-[#e5e2d9] pt-12 sm:mt-16 sm:pt-14">
           <div className="text-center">
             <h2 className="text-[18px] font-bold tracking-tight text-[#14221b] sm:text-[24px]">
               {t('howItWorksPage.behindTitle')}

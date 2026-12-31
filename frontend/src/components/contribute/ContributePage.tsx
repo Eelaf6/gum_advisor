@@ -37,11 +37,11 @@ function ContributePage() {
           <div className="lg:max-w-[620px]">
             <h1 className="text-[28px] font-bold leading-[1.12] tracking-tight text-forest sm:text-[38px] lg:text-[46px]">
               {t('contributePage.titleStart')}{' '}
-              <span dir="ltr" className="text-[#a66c2e]">
+              <span dir="ltr" className="font-brand text-[#a66c2e]">
                 {t('contributePage.titleBrand')}
               </span>
             </h1>
-            <p className="mt-2.5 max-w-[520px] text-xs leading-relaxed text-[#5e6560] sm:mt-3 sm:text-[15px] lg:text-base">
+            <p className="mt-3 max-w-[600px] text-[13px] leading-[1.8] text-[#5e6560] sm:mt-3.5 sm:text-[15px] lg:text-base">
               {t('contributePage.subtitle')}
             </p>
           </div>

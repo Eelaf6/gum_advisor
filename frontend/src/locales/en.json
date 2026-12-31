@@ -51,6 +51,7 @@
   },
   "footer": {
     "logoAlt": "GumChainAI logo",
+    "description": "Verified gum arabic prices and quality grading guidance—helping producers and traders in North Kordofan clean, sort, and sell fairly.",
     "prices": "Prices",
     "howItWorks": "How it works",
     "contribute": "Contribute",
@@ -152,15 +153,15 @@
       "suffixOf15": " of 15",
       "suffixDays": " days",
       "items": {
-        "surveyed": "producers and traders surveyed in El Obeid",
+        "surveyed": "producers and traders surveyed in Sheikan, El Obeid",
         "firstOffer": "producers say the buyer makes the first offer",
-        "qualityPrice": "say quality changes the price",
+        "qualityPrice": "say prices differ by quality and sorting",
         "oldestPrice": "oldest price we will show"
       }
     }
   },
   "howItWorksSection": {
-    "heading": "How it works",
+    "heading": "How it works?",
     "steps": {
       "ask": {
         "title": "Ask",
@@ -304,7 +305,7 @@
   },
   "pricesPage": {
     "title": "Prices",
-    "subtitle": "Approved reports from the last 7 days. Older prices are marked old.",
+    "subtitle": "Approved reports from the last 7 days for Hashab and Talha (cleaned and raw) across North Kordofan markets, gathered from market news, verified contacts, and reviewed producer reports. Each price shows its average, range, date, and report count, with older prices clearly marked.",
     "searchPlaceholder": "Search markets or products...",
     "searchAria": "Search gum or market",
     "gumTypeLabel": "Gum type",
@@ -346,10 +347,10 @@
     "sharePrice": "Share a price"
   },
   "howItWorksPage": {
-    "titlePrefix": "How GumChain",
+    "titlePrefix": "How",
     "titleBrandSuffix": "AI",
     "titleEnd": "works",
-    "subtitle": "Simple, trusted market prices and quality tips for gum arabic producers in North Kordofan.",
+    "subtitle": "Helping gum arabic producers and traders (Hashab and Talha) across Sheikan Locality and North Kordofan check verified prices with their date and source, get clear advice before selling — whether to clean and sort, dry longer, improve storage, or sell now — and share sale prices and photos for specialist review.",
     "coreStepsTitle": "The Three Core Steps",
     "steps": {
       "ask": {
@@ -409,7 +410,7 @@
   "contributePage": {
     "titleStart": "Contribute to",
     "titleBrand": "GumChainAI",
-    "subtitle": "Help build an open, graded photo set, train quality models, and track verified market prices. No account needed.",
+    "subtitle": "Share what you know to support producers and traders across Sheikan Locality and North Kordofan. Contribute a gum photo with quality details to build a labeled dataset, a voice note if you prefer speaking about prices or quality, or a real sale or offered price from the market. Every submission is reviewed by a specialist before publishing, and location data is removed automatically.",
     "photoAlt": "Gum arabic drying on cloth beside a woven basket",
     "tabs": {
       "photo": "Photo",
@@ -557,11 +558,15 @@
   "aboutPage": {
     "heroTitle": "One shared price for",
     "heroHighlight": "North Kordofan",
-    "heroDescription": "Around El Obeid, gum arabic prices travel by word of mouth. GumChainAI is a prototype chatbot that helps producers check prices with their date and source.",
-    "prototypeNote": "Prototype: not yet used by producers. Some prices are simulated demo data.",
+    "heroDescription": "In Sheikan Locality and around El Obeid, gum arabic prices often travel by word of mouth. GumChainAI helps producers and traders know their harvest's real value and negotiate with confidence.",
+    "heroPoints": {
+      "point1": "Verified Hashab and Talha prices with their date, source, and report count.",
+      "point2": "Clear next steps before selling: clean and sort, dry longer, improve storage, or sell now.",
+      "point3": "Community price reports and gum photos reviewed by specialists before publishing."
+    },
     "photoCaption": "Photos taken by our team · GumChainAI fieldwork in El Obeid",
     "photoAlts": {
-      "hand": "Sudanese gum arabic held in hand",
+      "hand": "Gum arabic held in hand",
       "sacks": "Gum arabic stored in sacks",
       "branch": "Gum arabic tear on acacia branch"
     },
@@ -569,9 +574,10 @@
     "stats": {
       "noPrice": "Rarely or usually don't know prices before selling",
       "soldEarly": "Sold earlier than they wanted because they needed money",
-      "noNegotiate": "Had very limited or no chance to negotiate"
+      "noNegotiate": "Had very limited or no chance to negotiate",
+      "qualityPrice": "Say prices differ due to quality and sorting"
     },
-    "trustTitle": "How GumChainAI is designed to stay trustworthy",
+    "trustTitle": "How GumChainAI is designed to stay trustworthy?",
     "trust": {
       "database": {
         "title": "Prices come from the database",
@@ -579,7 +585,7 @@
       },
       "rules": {
         "title": "Rule-based quality advice",
-        "description": "Drying, cleaning and sorting advice is designed to follow expert-approved rules."
+        "description": "Drying, cleaning, sorting, and storage advice is designed to follow expert-approved rules."
       },
       "sources": {
         "title": "Answers with sources",
@@ -587,7 +593,7 @@
       },
       "sms": {
         "title": "SMS is planned, not available yet",
-        "description": "Today the prototype is a web chatbot in Arabic. SMS for basic phones is future work."
+        "description": "Today the prototype is a web chatbot. SMS for basic phones is future work."
       }
     },
     "contactTitle": "Contact",

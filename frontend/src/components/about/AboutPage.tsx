@@ -15,6 +15,7 @@ const surveyStats = [
   { value: '66.7%', colorClass: 'text-forest', key: 'noPrice' },
   { value: '66.7%', colorClass: 'text-forest', key: 'soldEarly' },
   { value: '60%', colorClass: 'text-[#a66c2e]', key: 'noNegotiate' },
+  { value: '86.7%', colorClass: 'text-forest', key: 'qualityPrice' },
 ]
 
 const trustPoints = [
@@ -33,20 +34,27 @@ function AboutPage() {
 
       <main className="mx-auto w-full max-w-[1440px] px-4 pb-10 pt-5 sm:px-8 sm:pb-14 sm:pt-12 lg:px-24">
         {/* Hero section */}
-        <section className="grid grid-cols-1 items-center gap-5 sm:gap-8 lg:grid-cols-2 lg:gap-12">
+        <section className="grid grid-cols-1 items-center gap-7 sm:gap-8 lg:grid-cols-[1.08fr_1fr] lg:gap-10">
           <div>
-            <h1 className="text-[26px] font-bold leading-[1.14] tracking-tight text-forest sm:text-[42px] lg:text-[50px]">
-              {t('aboutPage.heroTitle')}
-              <span className="block text-[#a66c2e]">
+            <h1 className="text-[24px] font-bold leading-[1.25] tracking-tight text-forest sm:text-[34px] lg:text-[36px] xl:text-[42px]">
+              {t('aboutPage.heroTitle')}{' '}
+              <span className="text-[#a66c2e]">
                 {t('aboutPage.heroHighlight')}
               </span>
             </h1>
-            <p className="mt-2.5 max-w-[500px] text-[13px] leading-relaxed text-[#4f5852] sm:mt-4 sm:text-[15px] lg:text-base">
+
+            <p className="mt-3.5 text-[14px] leading-[1.8] text-[#4f5852] sm:mt-4 sm:text-[15px] lg:text-[16px]">
               {t('aboutPage.heroDescription')}
             </p>
-            <div className="mt-3.5 max-w-[460px] rounded-xl border border-[#e9d8b4] bg-[#f7ebd2] px-3.5 py-2 text-[12px] leading-snug text-[#4f4222] sm:mt-6 sm:px-4 sm:py-3 sm:text-sm sm:leading-relaxed">
-              {t('aboutPage.prototypeNote')}
-            </div>
+
+            <ul className="mt-4 space-y-2.5 text-[13.5px] leading-[1.65] text-[#37423c] sm:mt-5 sm:space-y-2 sm:text-[14.5px]">
+              {(['point1', 'point2', 'point3'] as const).map((point) => (
+                <li key={point} className="flex items-start gap-2.5">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#a66c2e]" />
+                  <span>{t(`aboutPage.heroPoints.${point}`)}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Three photos */}
@@ -89,7 +97,7 @@ function AboutPage() {
             {t('aboutPage.whyTitle')}
           </h2>
 
-          <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:mt-6 sm:gap-4 md:grid-cols-3">
+          <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:mt-6 sm:gap-4 md:grid-cols-2 lg:grid-cols-4">
             {surveyStats.map((item) => (
               <div
                 key={item.key}

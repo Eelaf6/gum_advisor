@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FiArrowDown, FiArrowUp, FiEdit, FiSearch } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
+import { fetchLatestPrice } from '../../api'
 import Footer from '../layout/Footer'
 import Navbar from '../layout/Navbar'
 
@@ -139,6 +140,40 @@ function PricesPage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [weekRange, setWeekRange] = useState<WeekRange>('8w')
   const [selectedRowId, setSelectedRowId] = useState<string>(marketReports[0].id)
+  const [reports, setReports] = useState<MarketReport[]>(marketReports)
+
+  useEffect(() => {
+    let active = true
+
+    async function loadLivePrices() {
+      try {
+        const [hashabRes, talhaRes] = await Promise.all([
+          fetchLatestPrice('hashab'),
+          fetchLatestPrice('talha'),
+        ])
+        if (!active) return
+
+        setReports((prev) =>
+          prev.map((row) => {
+            if (row.id === 'hashab-cleaned-el-obeid' && hashabRes.price) {
+              return { ...row, price: hashabRes.price.price_sdg }
+            }
+            if (row.id === 'talha-el-obeid' && talhaRes.price) {
+              return { ...row, price: talhaRes.price.price_sdg }
+            }
+            return row
+          }),
+        )
+      } catch {
+        // Keep demo prices when backend is unavailable
+      }
+    }
+
+    void loadLivePrices()
+    return () => {
+      active = false
+    }
+  }, [])
 
   function getRangeText(report: MarketReport) {
     if (report.rangeLow == null || report.rangeHigh == null) {
@@ -150,7 +185,7 @@ function PricesPage() {
     })
   }
 
-  const filteredReports = marketReports.filter((report) => {
+  const filteredReports = reports.filter((report) => {
     const matchesGum = selectedGum === 'all' || report.gumType === selectedGum
     const matchesMarket =
       selectedMarket === 'all' || report.marketKey === selectedMarket
@@ -166,7 +201,7 @@ function PricesPage() {
   const featuredReport =
     filteredReports.find((r) => r.id === selectedRowId) ??
     filteredReports[0] ??
-    marketReports[0]
+    reports[0]
 
   const rangeNumber = weekCounts[weekRange]
   const barValues = featuredReport.weeklyPrices.slice(-rangeNumber)
@@ -189,7 +224,7 @@ function PricesPage() {
           <h1 className="text-[32px] font-bold tracking-tight text-[#14221b] sm:text-[48px]">
             {t('pricesPage.title')}
           </h1>
-          <p className="mt-1.5 text-[13px] text-[#5e6560] sm:mt-2 sm:text-[15px]">
+          <p className="mt-2 max-w-[780px] text-[13px] leading-[1.8] text-[#5e6560] sm:mt-2.5 sm:text-[15px]">
             {t('pricesPage.subtitle')}
           </p>
         </div>

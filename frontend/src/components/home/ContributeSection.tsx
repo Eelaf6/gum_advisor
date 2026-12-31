@@ -32,13 +32,13 @@ function ContributeSection() {
 
           {/* Quick action buttons on mobile */}
           <div className="flex flex-col gap-3 md:hidden">
-            <a
-              href="#ask"
+            <Link
+              to="/chat"
               className="flex w-full items-center justify-center gap-2 rounded-full bg-forest px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-forest-dark"
             >
               <IoChatbubbleEllipses className="h-4 w-4" />
               <span>{t('contributeSection.mobile.shareInChat')}</span>
-            </a>
+            </Link>
 
             <Link
               to="/contribute?tab=photo"
@@ -68,13 +68,13 @@ function ContributeSection() {
                   {t('contributeSection.priceCard.example')}
                 </div>
 
-                <a
-                  href="#ask"
+                <Link
+                  to="/chat"
                   className="mt-5 inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-dark"
                 >
                   <IoChatbubbleEllipses className="h-4 w-4" />
                   <span>{t('contributeSection.priceCard.button')}</span>
-                </a>
+                </Link>
               </div>
             </div>
 

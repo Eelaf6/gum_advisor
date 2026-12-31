@@ -400,7 +400,7 @@ function PhotoTab() {
             {t('photoTab.onlyPriceBody')}
           </p>
           <Link
-            to="/#ask"
+            to="/chat"
             className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#dfdacf] bg-white px-4 py-2 text-xs font-semibold text-[#14221b] transition-colors hover:bg-[#f4f1e8]"
           >
             <IoChatbubbleEllipses className="h-3.5 w-3.5" />

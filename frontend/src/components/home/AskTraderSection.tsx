@@ -24,7 +24,7 @@ const featureKeys = [
 
 const valueStats = [
   {
-    target: 20,
+    target: 15,
     suffixKey: '',
     descKey: 'askTrader.stats.items.surveyed',
   },
@@ -34,7 +34,7 @@ const valueStats = [
     descKey: 'askTrader.stats.items.firstOffer',
   },
   {
-    target: 14,
+    target: 13,
     suffixKey: 'askTrader.stats.suffixOf15',
     descKey: 'askTrader.stats.items.qualityPrice',
   },

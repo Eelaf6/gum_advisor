@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { FiArrowRight, FiArrowUp } from 'react-icons/fi'
 import { HiOutlineChartBar, HiOutlineShieldCheck } from 'react-icons/hi2'
 import { Link } from 'react-router-dom'
+import { fetchLatestPrice } from '../../api'
 
 type TimeRange = '7d' | '30d' | '90d'
 
@@ -108,7 +109,28 @@ function LatestPricesSection() {
   const isRtl = i18n.resolvedLanguage === 'ar'
   const [selectedRange, setSelectedRange] = useState<TimeRange>('30d')
   const [meterVisible, setMeterVisible] = useState(false)
+  const [liveHashabPrice, setLiveHashabPrice] = useState<number | null>(null)
   const meterRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    let active = true
+
+    async function loadPrice() {
+      try {
+        const res = await fetchLatestPrice('hashab')
+        if (active && res.price) {
+          setLiveHashabPrice(res.price.price_sdg)
+        }
+      } catch {
+        // Keep demo price when backend is unavailable
+      }
+    }
+
+    void loadPrice()
+    return () => {
+      active = false
+    }
+  }, [])
 
   // Delay the sweep slightly so the needle animates visibly after entering view
   useEffect(() => {
@@ -137,6 +159,7 @@ function LatestPricesSection() {
   }, [])
 
   const currentData = priceDataByRange[selectedRange]
+  const displayedAveragePrice = liveHashabPrice ?? currentData.averagePrice
   const offerPrice = currentData.sampleOffer
 
   // Map the sample offer to -90deg (left) .. +90deg (right)
@@ -214,7 +237,7 @@ function LatestPricesSection() {
 
               <div className="mt-3 flex flex-wrap items-baseline gap-2.5 sm:mt-4 sm:gap-3">
                 <span className="text-[34px] font-bold tracking-tight text-[#14221b] sm:text-[46px]">
-                  {currentData.averagePrice.toLocaleString()}
+                  {displayedAveragePrice.toLocaleString()}
                 </span>
                 <span className="text-xs text-[#666d68] sm:text-sm">
                   {t('latestPrices.unit')}
