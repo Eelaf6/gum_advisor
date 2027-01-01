@@ -219,7 +219,6 @@ function PricesPage() {
       <Navbar isOverlay={false} />
 
       <main className="mx-auto w-full max-w-[1440px] px-4 pb-16 pt-6 sm:px-8 sm:pb-20 sm:pt-10 lg:px-24">
-        {/* Page header */}
         <div>
           <h1 className="text-[32px] font-bold tracking-tight text-[#14221b] sm:text-[48px]">
             {t('pricesPage.title')}
@@ -231,7 +230,6 @@ function PricesPage() {
 
         <hr className="mt-6 border-[#e5e2d9] sm:mt-8" />
 
-        {/* Filter bar (search sits on top on mobile) */}
         <div className="mt-6 flex flex-col gap-4 sm:mt-7 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative w-full lg:order-last lg:w-[250px]">
             <FiSearch className="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7c827d]" />
@@ -246,7 +244,6 @@ function PricesPage() {
           </div>
 
           <div className="flex flex-col gap-3.5 lg:flex-row lg:flex-wrap lg:items-center lg:gap-3">
-            {/* Gum type pills */}
             <div>
               <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#666d68] lg:hidden">
                 {t('pricesPage.gumTypeLabel')}
@@ -272,7 +269,6 @@ function PricesPage() {
               </div>
             </div>
 
-            {/* Market pills */}
             <div>
               <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#666d68] lg:hidden">
                 {t('pricesPage.marketsLabel')}
@@ -300,7 +296,6 @@ function PricesPage() {
           </div>
         </div>
 
-        {/* Weekly trend chart card */}
         <section className="mt-6 rounded-3xl border border-[#e5e2d9] bg-white p-5 sm:p-8">
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-medium text-[#5e6560] sm:text-sm">
@@ -393,7 +388,6 @@ function PricesPage() {
           </p>
         </section>
 
-        {/* Mobile market cards */}
         <section className="mt-4 space-y-2 md:hidden">
           {filteredReports.length === 0 ? (
             <p className="rounded-2xl border border-[#e5e2d9] bg-white p-5 text-center text-sm text-[#666d68]">
@@ -450,7 +444,6 @@ function PricesPage() {
           )}
         </section>
 
-        {/* Desktop market prices table */}
         <section className="mt-6 hidden overflow-hidden rounded-3xl border border-[#e5e2d9] bg-white md:block">
           {filteredReports.length === 0 ? (
             <p className="p-8 text-center text-sm text-[#666d68]">
@@ -533,7 +526,6 @@ function PricesPage() {
           )}
         </section>
 
-        {/* Footnote + Share a price button */}
         <div className="mt-5 flex flex-col items-start justify-between gap-4 sm:mt-6 sm:flex-row sm:items-center">
           <p className="text-xs text-[#666d68]">{t('pricesPage.footnote')}</p>
 

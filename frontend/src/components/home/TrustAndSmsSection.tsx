@@ -45,7 +45,6 @@ function TrustAndSmsSection() {
 
         <hr className="mt-8 border-[#e5e2d9]" />
 
-        {/* Principles grid */}
         <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-7 sm:mt-10 sm:gap-8 lg:grid-cols-4">
           {principles.map((item) => {
             const Icon = item.icon
@@ -63,7 +62,6 @@ function TrustAndSmsSection() {
           })}
         </div>
 
-        {/* SMS waitlist banner */}
         <div className="mt-16 flex flex-col justify-between gap-8 rounded-3xl bg-forest p-7 text-white sm:p-10 lg:flex-row lg:items-center lg:px-12 lg:py-11">
           <div className="flex items-start gap-5 sm:items-center">
             <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#244736] text-[#c7a04b]">

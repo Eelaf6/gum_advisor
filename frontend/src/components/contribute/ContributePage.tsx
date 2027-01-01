@@ -32,7 +32,6 @@ function ContributePage() {
       <Navbar isOverlay={false} />
 
       <main className="mx-auto w-full max-w-[1440px] px-4 pb-16 pt-6 sm:px-8 sm:pb-20 sm:pt-10 lg:px-24">
-        {/* Page header with sample gum arabic photo */}
         <div className="flex flex-col justify-between gap-5 sm:gap-8 lg:flex-row lg:items-center lg:gap-12">
           <div className="lg:max-w-[620px]">
             <h1 className="text-[28px] font-bold leading-[1.12] tracking-tight text-forest sm:text-[38px] lg:text-[46px]">
@@ -57,7 +56,6 @@ function ContributePage() {
 
         <hr className="mt-6 border-[#e5e2d9] sm:mt-8" />
 
-        {/* Photo / Voice / Price switcher */}
         <div className="my-6 flex justify-center sm:my-8">
           <div className="grid w-full grid-cols-3 items-center gap-1 rounded-full border border-[#dfdacf] bg-white p-1 shadow-xs sm:inline-flex sm:w-auto sm:gap-1.5 sm:p-1.5">
             {tabs.map((tab) => {
@@ -82,7 +80,6 @@ function ContributePage() {
           </div>
         </div>
 
-        {/* Active tab content */}
         {activeTab === 'photo' && <PhotoTab />}
         {activeTab === 'voice' && <VoiceTab />}
         {activeTab === 'price' && <PriceTab />}

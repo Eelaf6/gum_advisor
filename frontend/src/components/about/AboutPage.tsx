@@ -33,7 +33,6 @@ function AboutPage() {
       <Navbar isOverlay={false} />
 
       <main className="mx-auto w-full max-w-[1440px] px-4 pb-10 pt-5 sm:px-8 sm:pb-14 sm:pt-12 lg:px-24">
-        {/* Hero section */}
         <section className="grid grid-cols-1 items-center gap-7 sm:gap-8 lg:grid-cols-[1.08fr_1fr] lg:gap-10">
           <div>
             <h1 className="text-[24px] font-bold leading-[1.25] tracking-tight text-forest sm:text-[34px] lg:text-[36px] xl:text-[42px]">
@@ -57,7 +56,6 @@ function AboutPage() {
             </ul>
           </div>
 
-          {/* Three photos */}
           <div>
             <div className="grid grid-cols-[1.35fr_1fr] gap-2.5 sm:grid-cols-[1.6fr_1fr] sm:gap-3">
               <div className="overflow-hidden rounded-2xl border border-[#e5e2d9]">
@@ -117,7 +115,6 @@ function AboutPage() {
           </div>
         </section>
 
-        {/* Trust principles */}
         <section className="mt-10 sm:mt-16">
           <h2 className="text-[18px] font-bold leading-snug tracking-tight text-[#14221b] sm:text-[26px]">
             {t('aboutPage.trustTitle')}
@@ -149,7 +146,6 @@ function AboutPage() {
           </div>
         </section>
 
-        {/* Contact & Photo credits */}
         <section className="mt-8 grid grid-cols-1 gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4">
           <div className="rounded-2xl border border-[#e5e2d9] bg-white p-4 sm:p-6">
             <h2 className="text-[14px] font-bold text-[#14221b] sm:text-base">

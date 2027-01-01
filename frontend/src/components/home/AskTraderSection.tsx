@@ -81,7 +81,6 @@ function AskTraderSection() {
       id="ask"
       className="w-full bg-[#FAF8F1] py-16 text-[#14221b] sm:py-20 lg:py-[112px]"
     >
-      {/* Chat preview (desktop/tablet only) */}
       <div className="mx-auto hidden w-full max-w-[1440px] flex-col items-center justify-between gap-12 px-4 sm:px-8 md:flex lg:flex-row lg:gap-16 lg:px-24">
         <div className="w-full max-w-[520px]">
           <h2 className="text-[34px] font-bold leading-[1.15] tracking-tight text-[#14221b] sm:text-[42px]">
@@ -149,7 +148,6 @@ function AskTraderSection() {
               </span>
             </div>
 
-            {/* Bot greeting */}
             <div className="flex items-end justify-end gap-2">
               <p className="rounded-2xl rounded-tr-sm border border-[#e6e3da] bg-white px-4 py-2.5 text-sm text-[#1a2821]">
                 {t('askTrader.demo.greeting')}
@@ -157,14 +155,12 @@ function AskTraderSection() {
               <SmallBotAvatar />
             </div>
 
-            {/* User question */}
             <div className="flex justify-start">
               <p className="rounded-2xl rounded-tl-sm bg-forest px-4 py-2.5 text-sm text-white">
                 {t('askTrader.demo.userQuestion')}
               </p>
             </div>
 
-            {/* Bot price card reply */}
             <div className="flex items-end justify-end gap-2">
               <div className="w-full max-w-[300px] rounded-2xl rounded-tr-sm border border-[#e6e3da] bg-white p-4">
                 <p className="text-sm text-[#2d3832]">
@@ -197,7 +193,6 @@ function AskTraderSection() {
               <SmallBotAvatar />
             </div>
 
-            {/* Extra user/bot messages when someone tests the input */}
             {extraMessages.map((msg) =>
               msg.sender === 'user' ? (
                 <div key={msg.id} className="flex justify-start">
@@ -222,7 +217,6 @@ function AskTraderSection() {
             )}
           </div>
 
-          {/* Input bar and quick-fill topic buttons */}
           <div className="border-t border-[#ebe8df] bg-white px-4 pb-4 pt-3.5">
             <form onSubmit={handleSend} className="flex items-center gap-2.5">
               <button
@@ -289,7 +283,6 @@ function AskTraderSection() {
         </div>
       </div>
 
-      {/* Survey stats */}
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 md:mt-20 lg:mt-28 lg:px-24">
         <h2 className="text-center text-[26px] font-bold tracking-tight text-[#14221b] sm:text-[42px]">
           <span className="rounded bg-[#f4dcae] px-2 py-0.5">

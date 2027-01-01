@@ -28,7 +28,6 @@ function HowItWorksPage() {
       <Navbar isOverlay={false} />
 
       <main className="mx-auto w-full max-w-[1440px] px-4 pb-20 pt-7 sm:px-8 sm:pb-16 sm:pt-12 lg:px-24">
-        {/* Page header */}
         <section>
           <h1 className="text-[26px] font-bold leading-[1.2] tracking-tight text-forest sm:text-[40px] lg:text-[46px]">
             {t('howItWorksPage.titlePrefix')}{' '}
@@ -47,14 +46,12 @@ function HowItWorksPage() {
 
         <hr className="mt-8 border-[#e5e2d9] sm:mt-10" />
 
-        {/* Three core steps */}
         <section className="mt-8 sm:mt-10">
           <h2 className="text-[18px] font-bold tracking-tight text-[#14221b] sm:text-[24px]">
             {t('howItWorksPage.coreStepsTitle')}
           </h2>
 
           <div className="mt-3.5 grid grid-cols-1 gap-3 sm:mt-5 sm:gap-4 lg:grid-cols-3 lg:gap-5">
-            {/* Step 01 */}
             <div className="flex flex-col rounded-2xl border border-[#e5e2d9] bg-white p-4 sm:rounded-3xl sm:p-6">
               <div className="flex items-start justify-between">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f7ebd2] text-forest sm:h-10 sm:w-10">
@@ -91,7 +88,6 @@ function HowItWorksPage() {
               </div>
             </div>
 
-            {/* Step 02 */}
             <div className="flex flex-col rounded-2xl border border-[#e5e2d9] bg-white p-4 sm:rounded-3xl sm:p-6">
               <div className="flex items-start justify-between">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f7ebd2] text-forest sm:h-10 sm:w-10">
@@ -136,7 +132,6 @@ function HowItWorksPage() {
               </div>
             </div>
 
-            {/* Step 03 */}
             <div className="flex flex-col rounded-2xl border border-[#e5e2d9] bg-white p-4 sm:rounded-3xl sm:p-6">
               <div className="flex items-start justify-between">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f7ebd2] text-forest sm:h-10 sm:w-10">
@@ -190,7 +185,6 @@ function HowItWorksPage() {
           </div>
         </section>
 
-        {/* Behind the scenes */}
         <section className="mt-14 border-t border-[#e5e2d9] pt-12 sm:mt-16 sm:pt-14">
           <div className="text-center">
             <h2 className="text-[18px] font-bold tracking-tight text-[#14221b] sm:text-[24px]">
@@ -215,7 +209,6 @@ function HowItWorksPage() {
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
 
-                  {/* Horizontal connector on desktop */}
                   {!isLast && (
                     <div
                       aria-hidden="true"
@@ -237,7 +230,6 @@ function HowItWorksPage() {
                     {t(`howItWorksPage.pipeline.${step.key}.description`)}
                   </p>
 
-                  {/* Vertical connector on mobile */}
                   {!isLast && (
                     <div
                       aria-hidden="true"

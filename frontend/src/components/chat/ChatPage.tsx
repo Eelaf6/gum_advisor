@@ -153,7 +153,6 @@ function ChatPage() {
 
   return (
     <div className="flex h-dvh flex-col bg-[#FAF8F1] text-[#14221b]">
-      {/* Top header */}
       <header className="shrink-0 border-b border-[#e5e2d9] bg-white">
         <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-8 lg:px-24">
           <div className="flex items-center gap-3">
@@ -210,7 +209,6 @@ function ChatPage() {
         </div>
       </header>
 
-      {/* Scrollable conversation area */}
       <main className="flex-1 overflow-y-auto px-4 py-6 sm:px-6 sm:py-10">
         <div className="mx-auto flex h-full w-full max-w-3xl flex-col">
           {!isOnline && <OfflineBanner />}
@@ -299,7 +297,6 @@ function ChatPage() {
         </div>
       </main>
 
-      {/* Bottom message composer */}
       <footer className="shrink-0 border-t border-[#e5e2d9] bg-white px-4 py-3 sm:py-4">
         <form onSubmit={handleSubmit} className="mx-auto w-full max-w-3xl">
           <div className="flex items-center gap-2 rounded-2xl border border-[#dfdacf] bg-[#FAF8F1] px-2.5 py-2 focus-within:border-forest/50">

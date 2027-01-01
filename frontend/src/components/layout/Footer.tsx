@@ -15,7 +15,6 @@ function Footer() {
   return (
     <footer className="w-full border-t border-[#e5e2d9] bg-[#FAF8F1] text-[#14221b]">
       <div className="mx-auto w-full max-w-[1440px] px-5 pb-24 pt-9 sm:px-8 sm:pb-24 sm:pt-12 md:py-12 lg:px-24">
-        {/* Brand, links, and language toggle */}
         <div className="flex flex-col items-center gap-6 text-center md:flex-row md:items-start md:justify-between md:gap-8 md:text-start">
           <div className="flex flex-col items-center md:max-w-[300px] md:items-start">
             <Link to="/" className="flex shrink-0 items-center gap-2">
@@ -49,7 +48,6 @@ function Footer() {
             ))}
           </ul>
 
-          {/* Desktop language toggle */}
           <div className="hidden items-center gap-2.5 rounded-full border border-[#dfdacf] bg-white/60 px-4 py-1.5 text-sm md:mt-0.5 md:flex">
             <button
               type="button"
@@ -75,7 +73,6 @@ function Footer() {
           </div>
         </div>
 
-        {/* Contact email and copyright */}
         <div className="mt-6 flex flex-col items-center justify-between gap-2 border-t border-[#e5e2d9] pt-5 text-center text-xs text-[#666d68] md:mt-10 md:flex-row md:border-t-0 md:pt-0 md:text-start">
           <p>
             <a

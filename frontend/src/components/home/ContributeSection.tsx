@@ -21,7 +21,6 @@ function ContributeSection() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 gap-4 md:mt-10 md:gap-8 lg:min-h-[560px] lg:grid-cols-12 lg:items-stretch">
-          {/* Photo */}
           <div className="relative h-[300px] overflow-hidden rounded-3xl sm:h-[360px] lg:col-span-5 lg:h-auto lg:min-h-[380px]">
             <img
               src="/images/gum6.jpeg"
@@ -30,7 +29,6 @@ function ContributeSection() {
             />
           </div>
 
-          {/* Quick action buttons on mobile */}
           <div className="flex flex-col gap-3 md:hidden">
             <Link
               to="/chat"
@@ -49,7 +47,6 @@ function ContributeSection() {
             </Link>
           </div>
 
-          {/* Detailed cards on tablet/desktop */}
           <div className="hidden flex-col gap-6 md:flex lg:col-span-7">
             <div className="flex flex-1 flex-col items-start gap-4 rounded-3xl border border-[#e5e2d9] bg-white p-6 sm:flex-row sm:gap-5 sm:p-8">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#f5ebd2] text-[#354c3f]">
@@ -91,7 +88,6 @@ function ContributeSection() {
                   {t('contributeSection.photoCard.description')}
                 </p>
 
-                {/* Sample thumbnails and upload trigger */}
                 <div className="mt-5 flex flex-wrap items-center gap-3">
                   <img
                     src="/images/gum2.jpeg"

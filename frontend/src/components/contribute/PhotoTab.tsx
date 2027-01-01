@@ -85,12 +85,10 @@ function PhotoTab() {
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-      {/* Main form */}
       <form
         onSubmit={handleSubmit}
         className="space-y-4 lg:col-span-8 lg:space-y-8 lg:rounded-3xl lg:border lg:border-[#e5e2d9] lg:bg-white lg:p-8"
       >
-        {/* Step 1: Photos */}
         <div className="rounded-3xl border border-[#e5e2d9] bg-white p-4 sm:p-6 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
           <h2 className="flex items-center gap-2.5 text-[15px] font-bold text-[#14221b]">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-forest text-xs text-white">
@@ -133,7 +131,6 @@ function PhotoTab() {
           </div>
         </div>
 
-        {/* Step 2: Gum description */}
         <div className="rounded-3xl border border-[#e5e2d9] bg-white p-4 sm:p-6 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
           <h2 className="flex items-center gap-2.5 text-[15px] font-bold text-[#14221b]">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-forest text-xs text-white">
@@ -245,7 +242,6 @@ function PhotoTab() {
           </div>
         </div>
 
-        {/* Step 3: Optional details */}
         <div className="rounded-3xl border border-[#e5e2d9] bg-white p-4 sm:p-6 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
           <h2 className="flex items-center gap-2.5 text-[15px] font-bold text-[#14221b]">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-forest text-xs text-white">
@@ -352,7 +348,6 @@ function PhotoTab() {
         </div>
       </form>
 
-      {/* Sidebar tips */}
       <aside className="space-y-4 lg:col-span-4">
         <div className="rounded-2xl border border-[#e5e2d9] bg-[#f4f1e8]/70 p-4 lg:rounded-3xl lg:bg-white lg:p-6">
           <h3 className="text-[14px] font-bold text-[#14221b] lg:text-[16px]">

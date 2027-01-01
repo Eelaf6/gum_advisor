@@ -162,7 +162,6 @@ function ChatWidget() {
 
   return (
     <>
-      {/* Floating trigger button shown on all pages */}
       {!isOpen && (
         <button
           type="button"
@@ -183,7 +182,6 @@ function ChatWidget() {
         </button>
       )}
 
-      {/* Backdrop */}
       {isOpen && (
         <div
           onClick={closeChat}
@@ -192,7 +190,6 @@ function ChatWidget() {
         />
       )}
 
-      {/* Slide-over chat panel */}
       {isOpen && (
         <aside
           role="dialog"
@@ -201,7 +198,6 @@ function ChatWidget() {
             isExpanded ? 'sm:w-[540px]' : 'sm:w-[400px]'
           }`}
         >
-          {/* Header */}
           <header className="flex shrink-0 items-center justify-between gap-2 border-b border-[#e5e2d9] bg-white px-4 py-3 sm:rounded-t-3xl">
             <div className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-gold/80 bg-[#FAF8F1] p-1">
@@ -220,7 +216,6 @@ function ChatWidget() {
             </div>
 
             <div className="flex items-center gap-1.5">
-              {/* Language switch */}
               <button
                 type="button"
                 onClick={() => i18n.changeLanguage(isRtl ? 'en' : 'ar')}
@@ -230,7 +225,6 @@ function ChatWidget() {
                 {isRtl ? t('common.en') : t('common.ar')}
               </button>
 
-              {/* Reset conversation */}
               {messages.length > 0 && (
                 <button
                   type="button"
@@ -243,7 +237,6 @@ function ChatWidget() {
                 </button>
               )}
 
-              {/* Expand / collapse (desktop only) */}
               <button
                 type="button"
                 onClick={() => setIsExpanded((prev) => !prev)}
@@ -266,7 +259,6 @@ function ChatWidget() {
                 )}
               </button>
 
-              {/* Close */}
               <button
                 type="button"
                 onClick={closeChat}
@@ -278,7 +270,6 @@ function ChatWidget() {
             </div>
           </header>
 
-          {/* Messages / Welcome state */}
           <div className="flex-1 overflow-y-auto px-4 py-5">
             {!isOnline && <OfflineBanner />}
 
@@ -362,7 +353,6 @@ function ChatWidget() {
             )}
           </div>
 
-          {/* Input bar */}
           <form
             onSubmit={handleSubmit}
             className="shrink-0 border-t border-[#e5e2d9] bg-white px-3.5 py-3 sm:rounded-b-3xl"

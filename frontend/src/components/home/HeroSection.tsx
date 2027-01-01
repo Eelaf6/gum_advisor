@@ -29,7 +29,6 @@ function HeroSection() {
       id="home"
       className="relative flex min-h-[620px] w-full flex-col overflow-hidden bg-forest text-white sm:min-h-[680px] lg:min-h-[780px]"
     >
-      {/* Background photo */}
       <div
         className={`pointer-events-none absolute inset-y-0 left-0 right-0 ${
           isRtl ? 'md:left-0 md:right-[44%]' : 'md:left-[44%] md:right-0'
@@ -40,9 +39,7 @@ function HeroSection() {
           alt={t('hero.photoAlt')}
           className="h-full w-full object-cover object-[50%_50%]"
         />
-        {/* Mobile dark green overlay so white text stays readable */}
         <div className="absolute inset-0 bg-gradient-to-b from-forest/80 via-forest/75 to-forest/90 md:hidden" />
-        {/* Desktop blend from solid green into the photo */}
         <div
           className="absolute inset-0 hidden md:block"
           style={{
@@ -51,7 +48,6 @@ function HeroSection() {
               : 'linear-gradient(to right, #0F3527 0%, rgba(15, 53, 39, 0.72) 24%, rgba(15, 53, 39, 0) 60%)',
           }}
         />
-        {/* Subtle top shade so the navbar blends with the sky */}
         <div className="absolute inset-0 hidden bg-gradient-to-b from-forest/35 via-transparent to-forest/20 md:block" />
       </div>
 

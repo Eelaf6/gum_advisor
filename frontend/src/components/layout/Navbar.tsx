@@ -31,7 +31,6 @@ function Navbar({ isOverlay = true }: { isOverlay?: boolean }) {
       className={`${headerPositionClass} mx-auto w-full max-w-[1440px] px-4 pt-5 sm:px-8 lg:px-24`}
     >
       <nav className="flex h-[76px] items-center justify-between gap-10 rounded-2xl bg-[#FAF8F1] ps-6 pe-3 shadow-lg">
-        {/* Brand logo */}
         <Link to="/" className="flex shrink-0 items-center gap-2">
           <img
             src="/favicon.png"
@@ -46,7 +45,6 @@ function Navbar({ isOverlay = true }: { isOverlay?: boolean }) {
           </span>
         </Link>
 
-        {/* Desktop links */}
         <ul className="hidden items-center gap-7 md:flex">
           {navLinks.map((link) => {
             const isActive = pathname === link.to
@@ -66,7 +64,6 @@ function Navbar({ isOverlay = true }: { isOverlay?: boolean }) {
           })}
         </ul>
 
-        {/* Language switch and chat button */}
         <div className="hidden items-center gap-3 md:flex">
           <div className="flex items-center gap-2.5 rounded-full border border-gray-200 px-4 py-1.5 text-sm">
             <button
@@ -101,7 +98,6 @@ function Navbar({ isOverlay = true }: { isOverlay?: boolean }) {
           </Link>
         </div>
 
-        {/* Compact controls on mobile */}
         <div className="flex items-center gap-2 md:hidden">
           <button
             type="button"
@@ -127,7 +123,6 @@ function Navbar({ isOverlay = true }: { isOverlay?: boolean }) {
         </div>
       </nav>
 
-      {/* Mobile drawer */}
       {menuOpen && (
         <div className="mt-2 rounded-2xl bg-[#FAF8F1] p-5 text-forest shadow-xl md:hidden">
           <ul className="flex flex-col gap-3">

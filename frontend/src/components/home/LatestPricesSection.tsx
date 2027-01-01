@@ -190,7 +190,6 @@ function LatestPricesSection() {
       className="w-full bg-[#efece2] py-16 text-[#14221b] sm:py-20 lg:py-[104px]"
     >
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-24">
-        {/* Title and range tabs */}
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-[26px] font-bold tracking-tight text-[#14221b] sm:text-[42px]">
@@ -223,7 +222,6 @@ function LatestPricesSection() {
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-5 sm:mt-8 lg:grid-cols-12 lg:gap-6">
-          {/* Average price card (chart hidden on phones) */}
           <div className="flex flex-col justify-between rounded-3xl border border-[#e5e2d9] bg-white p-6 sm:p-8 lg:col-span-7">
             <div>
               <p className="flex items-center gap-2 text-xs font-medium text-[#666d68]">
@@ -287,7 +285,6 @@ function LatestPricesSection() {
             </div>
           </div>
 
-          {/* Compact market list shown on phones instead of the gauge */}
           <div className="divide-y divide-[#ece9e0] rounded-3xl border border-[#e5e2d9] bg-white px-6 py-2 md:hidden">
             {marketRows.map((row) => (
               <div
@@ -312,7 +309,6 @@ function LatestPricesSection() {
             ))}
           </div>
 
-          {/* Fair-price gauge (tablet/desktop) */}
           <div
             ref={meterRef}
             className="hidden flex-col justify-between rounded-3xl border border-[#e5e2d9] bg-white p-7 sm:p-8 md:flex lg:col-span-5"
@@ -337,17 +333,14 @@ function LatestPricesSection() {
                   </div>
                 </div>
 
-                {/* Needle */}
                 <div
                   className="absolute bottom-0 left-1/2 h-[106px] w-[5px] -translate-x-1/2 origin-bottom rounded-full bg-forest transition-transform duration-[1200ms] ease-out"
                   style={{ transform: `rotate(${needleAngle}deg)` }}
                 />
 
-                {/* Pivot dot */}
                 <div className="absolute -bottom-3 left-1/2 h-6 w-6 -translate-x-1/2 rounded-full bg-forest" />
               </div>
 
-              {/* Offer price readout + status */}
               <p className="mt-8 text-[30px] font-bold tracking-tight text-[#14221b]">
                 {offerPrice.toLocaleString()} {t('common.sdg')}
               </p>
@@ -359,7 +352,6 @@ function LatestPricesSection() {
               </span>
             </div>
 
-            {/* Min and max range labels */}
             <div
               dir="ltr"
               className="mt-4 flex items-center justify-between px-4 text-xs text-[#666d68]"
@@ -370,7 +362,6 @@ function LatestPricesSection() {
           </div>
         </div>
 
-        {/* Link bar (tablet/desktop) */}
         <div className="mt-6 hidden flex-col items-start justify-between gap-4 rounded-2xl border border-[#e5e2d9] bg-white px-7 py-5 sm:flex-row sm:items-center md:flex">
           <p className="text-sm text-[#5e6560]">
             {t('latestPrices.linkBarText')}

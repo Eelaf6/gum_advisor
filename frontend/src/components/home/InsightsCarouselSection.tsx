@@ -34,7 +34,6 @@ function InsightsCarouselSection() {
 
   return (
     <section className="w-full overflow-hidden bg-[#FAF8F1] pb-16 pt-6 text-[#14221b] sm:pb-20 lg:pb-[112px] lg:pt-8">
-      {/* Heading and desktop arrows */}
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-24">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -74,7 +73,6 @@ function InsightsCarouselSection() {
         </div>
       </div>
 
-      {/* Slide track (start-aligned with the container, next card peeks on the end side) */}
       <div className="mx-auto mt-6 w-full max-w-[1440px] ps-4 sm:mt-10 sm:ps-8 lg:ps-24">
         <div className="overflow-hidden pe-4 sm:pe-0">
           <div
@@ -97,7 +95,6 @@ function InsightsCarouselSection() {
                     isActive ? 'opacity-100' : 'opacity-50 hover:opacity-75'
                   }`}
                 >
-                  {/* Gold label panel */}
                   <div className="flex flex-row items-center gap-4 bg-[#e2ac45] px-5 py-4 sm:w-[270px] sm:shrink-0 sm:flex-col sm:items-start sm:justify-between sm:p-7">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest text-[#e2ac45] sm:h-12 sm:w-12">
                       <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -113,7 +110,6 @@ function InsightsCarouselSection() {
                     </div>
                   </div>
 
-                  {/* Quote panel */}
                   <div className="flex flex-1 flex-col justify-between p-5 sm:p-10">
                     <div>
                       <p className="flex items-center gap-2.5 text-xs font-medium text-[#666d68]">
@@ -137,7 +133,6 @@ function InsightsCarouselSection() {
           </div>
         </div>
 
-        {/* Slide dots */}
         <div className="mt-8 flex items-center justify-center gap-2 pe-4 sm:pe-8 lg:pe-24">
           {slides.map((slide, index) => (
             <button
