@@ -1,0 +1,608 @@
+{
+  "common": {
+    "optional": "(optional)",
+    "sdg": "SDG",
+    "sdgPerQantar": "SDG / qantar",
+    "sdgTotalBatch": "SDG total batch",
+    "switchLanguage": "Switch language",
+    "en": "EN",
+    "ar": "عربي",
+    "enShort": "EN",
+    "arShort": "AR",
+    "markets": {
+      "elObeid": "El Obeid",
+      "bara": "Bara",
+      "ummRawaba": "Umm Rawaba",
+      "enNahud": "En Nahud",
+      "other": "Other"
+    },
+    "gumTypes": {
+      "all": "All gum",
+      "hashab": "Hashab",
+      "talha": "Talha",
+      "bothNotSure": "Both / Not sure"
+    },
+    "conditions": {
+      "cleaned": "Cleaned",
+      "partly": "Partly",
+      "raw": "Raw"
+    },
+    "products": {
+      "hashabCleaned": "Hashab, cleaned",
+      "hashabRaw": "Hashab, raw",
+      "talha": "Talha"
+    },
+    "dates": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "dec19": "19 Dec",
+      "dec20": "20 Dec",
+      "dec9": "9 Dec"
+    }
+  },
+  "nav": {
+    "logoAlt": "GumChainAI logo",
+    "prices": "Prices",
+    "howItWorks": "How it works",
+    "contribute": "Contribute",
+    "about": "About",
+    "askGumChain": "Ask GumChain",
+    "toggleMenu": "Toggle navigation menu"
+  },
+  "footer": {
+    "logoAlt": "GumChainAI logo",
+    "description": "Verified gum arabic prices and quality grading guidance—helping producers and traders in North Kordofan clean, sort, and sell fairly.",
+    "prices": "Prices",
+    "howItWorks": "How it works",
+    "contribute": "Contribute",
+    "about": "About",
+    "copyright": "© {{year}} GumChainAI. All rights reserved."
+  },
+  "chatWidget": {
+    "triggerLabel": "Ask About today's price",
+    "triggerAlt": "Ask GumChain",
+    "headerTitle": "Ask GumChain",
+    "status": "Online",
+    "statusTyping": "Typing...",
+    "statusError": "Connection problem",
+    "statusOffline": "Offline",
+    "errorMessage": "We couldn't reply right now.",
+    "retry": "Retry",
+    "offlineBanner": "You're offline. We'll send your question when you're back online.",
+    "pending": "Pending",
+    "welcomeTitle": "Hi, I'm GumChain Assistant",
+    "welcomeSubtitle": "Verified gum arabic prices and quality tips for North Kordofan.",
+    "placeholder": "Type your message here...",
+    "demoNote": "Demo responses for now — backend connection coming soon.",
+    "clearChat": "Clear chat",
+    "newChat": "New chat",
+    "backHome": "Back to home",
+    "expandChat": "Expand chat",
+    "collapseChat": "Collapse chat",
+    "closeChat": "Close chat",
+    "sendMessage": "Send message",
+    "logoAlt": "GumChain",
+    "assistantAlt": "GumChain Assistant",
+    "prompts": {
+      "price": "What is the Hashab price in El Obeid today?",
+      "share": "I want to share a sale price",
+      "quality": "How do I check gum quality?",
+      "fair": "Is this offer fair?"
+    },
+    "replies": {
+      "price": "Today’s average cleaned Hashab price in El Obeid is 185,000 SDG / qantar (based on 6 verified reports).",
+      "share": "You can submit a sale price or photo on the Contribute page. A reviewer checks every report first.",
+      "quality": "Good gum arabic is dry, clean, light in color, and free of bark or dust.",
+      "fallback": "Share the gum type, market, and offered price so I can compare it against recent reports."
+    }
+  },
+  "hero": {
+    "eyebrow": "Market information · North Kordofan",
+    "titleLine1": "Trusted prices,",
+    "titleLine2": "one message away.",
+    "photoAlt": "Raw gum arabic resin on an acacia branch",
+    "comingSoon": "Coming soon",
+    "askGumChain": "Ask GumChain",
+    "actions": {
+      "prices": "Today’s prices",
+      "ask": "Ask a question",
+      "share": "Share a price or photo",
+      "sms": "SMS for basic phones"
+    }
+  },
+  "askTrader": {
+    "heading": "Ask like you’d ask a trader.",
+    "subtitle": "Arabic or English. No app, no sign-up.",
+    "features": {
+      "approved": "Prices from approved reports only",
+      "dated": "Every price shows its date and report count",
+      "honest": "Says “I don’t know” instead of guessing"
+    },
+    "demo": {
+      "title": "Ask GumChain",
+      "logoAlt": "GumChain logo",
+      "status": "Replies in seconds",
+      "resetAria": "Reset demo chat",
+      "clearAria": "Clear messages",
+      "badge": "Today · demo data",
+      "greeting": "Hi! Ask me about Hashab or Talha prices in your market.",
+      "userQuestion": "What is the cleaned Hashab price in El Obeid today?",
+      "avgLabel": "Average price this week:",
+      "unit": "SDG / qantar",
+      "change": "3.2% vs last week",
+      "meta": "6 approved reports · 15 to 21 Dec · demo data",
+      "demoReply": "Thanks for your question! This is demo data — live answers will be connected soon.",
+      "sendAria": "Send message",
+      "placeholder": "Type your question...",
+      "topics": {
+        "price": "Price",
+        "report": "Report",
+        "quality": "Quality"
+      },
+      "quickPrompts": {
+        "price": "What is the Hashab price today?",
+        "report": "I want to share a new price",
+        "quality": "How do I check gum quality?"
+      },
+      "disclaimer": "Answers can be wrong. Don't share personal details."
+    },
+    "stats": {
+      "highlight1": "Quality",
+      "middle": "tells the",
+      "highlight2": "real value",
+      "suffixOf15": " of 15",
+      "suffixDays": " days",
+      "items": {
+        "surveyed": "producers and traders surveyed in Sheikan, El Obeid",
+        "firstOffer": "producers say the buyer makes the first offer",
+        "qualityPrice": "say prices differ by quality and sorting",
+        "oldestPrice": "oldest price we will show"
+      }
+    }
+  },
+  "howItWorksSection": {
+    "heading": "How it works?",
+    "steps": {
+      "ask": {
+        "title": "Ask",
+        "description": "Type in Arabic or English, like a message to a friend."
+      },
+      "price": {
+        "title": "Get a checked price",
+        "description": "From approved reports, with the date and count."
+      },
+      "share": {
+        "title": "Share what you see",
+        "description": "Send a sale price or a photo. A reviewer checks it first."
+      }
+    },
+    "previews": {
+      "sampleQuestion": "Hashab price today?",
+      "perQantar": "/ qantar",
+      "reports": "6 reports",
+      "talhaBara": "Talha · Bara",
+      "pendingReview": "Pending review"
+    }
+  },
+  "insights": {
+    "heading": "Built around what people",
+    "headingHighlight": "actually need.",
+    "subtitle": "Illustrative examples based on our survey findings, not direct quotes.",
+    "prevAria": "Previous insight",
+    "nextAria": "Next insight",
+    "dotAria": "Show insight {{num}}",
+    "researchInsight": "Research insight",
+    "whatWeHeard": "What we heard",
+    "slides": {
+      "independent": {
+        "title": "An independent price",
+        "quote": "“I need a price I can check before the buyer makes the first offer.”",
+        "speaker": "Gum arabic producer"
+      },
+      "quality": {
+        "title": "Quality sets the price",
+        "quote": "“Clean, well-sorted hashab should never be priced the same as mixed gum.”",
+        "speaker": "El Obeid trader"
+      },
+      "fresh": {
+        "title": "Fresh, local numbers",
+        "quote": "“A price from two weeks ago doesn’t help when the market shifts every few days.”",
+        "speaker": "Local collector"
+      },
+      "anyPhone": {
+        "title": "Works on any phone",
+        "quote": "“Not everyone in the village has a smartphone or steady internet.”",
+        "speaker": "Village producer"
+      }
+    }
+  },
+  "latestPrices": {
+    "heading": "Latest prices",
+    "subtitle": "Hashab, cleaned, El Obeid market. Demo data until reports go live.",
+    "ranges": {
+      "7d": "7 days",
+      "30d": "30 days",
+      "90d": "90 days"
+    },
+    "periods": {
+      "7d": "last 7 days",
+      "30d": "last 30 days",
+      "90d": "last 90 days"
+    },
+    "averageLabel": "Average price, {{period}}",
+    "changes": {
+      "7d": "1.8% vs last week",
+      "30d": "3.2% vs last month",
+      "90d": "6.4% vs 3 months ago"
+    },
+    "unit": "SDG / qantar",
+    "isOfferFair": "Is this offer fair?",
+    "status": {
+      "below": "Below usual range",
+      "above": "Above usual range",
+      "fair": "Fair: inside the usual range"
+    },
+    "axis": {
+      "day": "D",
+      "week": "W",
+      "month": "M",
+      "now": "Now"
+    },
+    "mobileMeta": "{{market}} · {{count}} reports",
+    "linkBarText": "Hashab and Talha in four markets, with weekly trends.",
+    "seeAllPrices": "See all prices"
+  },
+  "contributeSection": {
+    "heading": "Seen a sale today? Tell us.",
+    "subtitle": "Prices go through the chat, photos through the Contribute page. A person checks both.",
+    "photoAlt": "Sudanese gum arabic held in hands",
+    "mobile": {
+      "shareInChat": "Share a price in chat",
+      "sendPhotos": "Send photos"
+    },
+    "priceCard": {
+      "title": "Share a sale price",
+      "description": "Tell the chat what you sold and for how much. It checks the details with you first.",
+      "example": "“I sold 3 qantar hashab in Bara for 510,000”",
+      "button": "Share in the chat"
+    },
+    "photoCard": {
+      "title": "Send photos of your gum",
+      "description": "Help us build an open photo set of graded gum. Location data is removed.",
+      "sample1Alt": "Gum arabic sample 1",
+      "sample2Alt": "Gum arabic sample 2",
+      "addAria": "Add gum photo",
+      "button": "Upload photos"
+    }
+  },
+  "trustAndSms": {
+    "heading": "AI where it helps. Rules where it matters.",
+    "principles": {
+      "realPrices": {
+        "title": "Real prices only",
+        "description": "Prices come from the database, never from the AI’s own words."
+      },
+      "checkedByPeople": {
+        "title": "Checked by people",
+        "description": "A reviewer approves every report before it is used."
+      },
+      "datedAndCounted": {
+        "title": "Dated and counted",
+        "description": "Each answer shows when and from how many reports."
+      },
+      "private": {
+        "title": "Private",
+        "description": "No account needed. Don’t share personal details in chat."
+      }
+    },
+    "sms": {
+      "title": "SMS is coming.",
+      "description": "The same answers by text message, for basic phones. We’ll tell you when it’s ready.",
+      "placeholder": "+249 phone number",
+      "button": "Notify me",
+      "success": "Thanks! We'll notify you when SMS is ready."
+    }
+  },
+  "pricesPage": {
+    "title": "Prices",
+    "subtitle": "Approved reports from the last 7 days for Hashab and Talha (cleaned and raw) across North Kordofan markets, gathered from market news, verified contacts, and reviewed producer reports. Each price shows its average, range, date, and report count, with older prices clearly marked.",
+    "searchPlaceholder": "Search markets or products...",
+    "searchAria": "Search gum or market",
+    "gumTypeLabel": "Gum type",
+    "marketsLabel": "Markets",
+    "allMarkets": "All markets",
+    "weekShort": {
+      "4w": "4w",
+      "8w": "8w",
+      "12w": "12w"
+    },
+    "weekFull": {
+      "4w": "4 weeks",
+      "8w": "8 weeks",
+      "12w": "12 weeks"
+    },
+    "weekSuffix": "w",
+    "now": "Now",
+    "overWeeks": "{{percent}}% over {{count}} weeks",
+    "chartNote": "Pick a product and market above to change the chart.",
+    "chartNoteExtra": " Each bar is one week of approved reports.",
+    "empty": "No matching market reports found. Try clearing your filters.",
+    "oneReport": "One report",
+    "rangePrefix": "Range: {{range}}",
+    "rangeTo": "{{low}} to {{high}}",
+    "reportCount_one": "{{count}} report",
+    "reportCount_other": "{{count}} reports",
+    "newBadge": "New",
+    "olderThan7Days": "Older than 7 days",
+    "headers": {
+      "product": "Product",
+      "market": "Market",
+      "average": "Average / qantar",
+      "range": "Range",
+      "change7d": "7-day change",
+      "reports": "Reports",
+      "lastReport": "Last report"
+    },
+    "footnote": "1 qantar is about 45 kg. Prices in Sudanese pounds.",
+    "sharePrice": "Share a price"
+  },
+  "howItWorksPage": {
+    "titlePrefix": "How",
+    "titleBrandSuffix": "AI",
+    "titleEnd": "works",
+    "subtitle": "Helping gum arabic producers and traders (Hashab and Talha) across Sheikan Locality and North Kordofan check verified prices with their date and source, get clear advice before selling — whether to clean and sort, dry longer, improve storage, or sell now — and share sale prices and photos for specialist review.",
+    "coreStepsTitle": "The Three Core Steps",
+    "steps": {
+      "ask": {
+        "title": "Ask",
+        "subtitle": "Type in Arabic or English, like a message to a friend.",
+        "bullet1": "Ask about today's prices in El Obeid or nearby markets",
+        "bullet2": "Describe your gum batch to check its quality",
+        "bullet3": "Ask how to dry, clean, and store your gum"
+      },
+      "price": {
+        "title": "Get a checked price",
+        "subtitle": "From approved reports, with the date and source.",
+        "bullet1": "Prices checked from news, market contacts, and producers",
+        "bullet2": "Shows the average price, range, date, and report count",
+        "bullet3": "Prices come from real reports, never guessed"
+      },
+      "share": {
+        "title": "Share what you see",
+        "subtitle": "Send a sale price or a photo. A reviewer checks it first.",
+        "bullet1": "Share real sale prices to help other producers",
+        "bullet2": "Upload gum photos to help build a quality guide",
+        "bullet3": "Every report is reviewed before it appears"
+      }
+    },
+    "previews": {
+      "userQuestion": "Hashab price today?",
+      "botReply": "Today's average Hashab price in El Obeid market: 185,000 SDG per qantar (based on 6 verified reports).",
+      "perQantar": "/ qantar",
+      "verifiedReports": "6 verified reports",
+      "marketMeta": "El Obeid Market · Today · Verified news & contacts",
+      "talhaBara": "Talha · Bara",
+      "pendingReview": "Pending review",
+      "sampleAlt": "Gum arabic sample contribution",
+      "viewContribution": "View contribution"
+    },
+    "behindTitle": "Behind the scenes",
+    "behindSubtitle": "From your message to a clear, trusted answer.",
+    "pipeline": {
+      "read": {
+        "title": "1. We read your question",
+        "description": "We understand whether you are asking about a price, quality, or care advice."
+      },
+      "check": {
+        "title": "2. We check trusted records",
+        "description": "We look up approved market reports and reviewed gum arabic guides."
+      },
+      "match": {
+        "title": "3. We match quality tips",
+        "description": "Your gum details are compared with simple, expert-approved standards."
+      },
+      "reply": {
+        "title": "4. We send a clear reply",
+        "description": "You get a short, clear answer showing the date, market, and source."
+      }
+    }
+  },
+  "contributePage": {
+    "titleStart": "Contribute to",
+    "titleBrand": "GumChainAI",
+    "subtitle": "Share what you know to support producers and traders across Sheikan Locality and North Kordofan. Contribute a gum photo with quality details to build a labeled dataset, a voice note if you prefer speaking about prices or quality, or a real sale or offered price from the market. Every submission is reviewed by a specialist before publishing, and location data is removed automatically.",
+    "photoAlt": "Gum arabic drying on cloth beside a woven basket",
+    "tabs": {
+      "photo": "Photo",
+      "voice": "Voice",
+      "price": "Price"
+    }
+  },
+  "photoTab": {
+    "step1": "Photos",
+    "dropTitle": "Choose photos",
+    "dropTitleExtra": " or drop them here",
+    "dropHint": "JPG or PNG, up to 5 MB each",
+    "sampleAlt": "Gum sample {{num}}",
+    "step2": "Describe the gum",
+    "step2HintInline": ". Tap one answer in each row.",
+    "step2Hint": "Tap one answer in each row.",
+    "gumType": "Gum type",
+    "cleaned": "Is it cleaned?",
+    "colour": "Colour",
+    "bark": "Bark or dirt in it",
+    "dryness": "How dry is it?",
+    "grade": "Grade you think it is",
+    "colourOpts": {
+      "light": "Light",
+      "amber": "Amber",
+      "dark": "Dark"
+    },
+    "barkOpts": {
+      "none": "None",
+      "little": "A little",
+      "lot": "A lot"
+    },
+    "drynessOpts": {
+      "dryHard": "Dry and hard",
+      "bitSoft": "A bit soft",
+      "notSure": "Not sure"
+    },
+    "gradeOpts": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low",
+      "notSure": "Not sure"
+    },
+    "market": "Market or place",
+    "dateTaken": "Date taken",
+    "step3": "Add more if you can",
+    "priceLabel": "Price you got or were offered",
+    "nameLabel": "Your name",
+    "namePlaceholder": "So we can credit you",
+    "qualityNotesLabel": "How can you tell its quality?",
+    "qualityNotesPlaceholder": "For example: big clear pieces, a little bark",
+    "phoneLabel": "Phone or WhatsApp",
+    "canContact": "You can contact me about these photos.",
+    "submit": "Submit photos for review →",
+    "success": "Thank you! Your photos have been queued for review.",
+    "goodPhotoTitle": "A good photo",
+    "goodPhotoMobile": "1. Daylight, no flash · 2. Plain cloth behind · 3. Whole batch + close-up",
+    "goodPhotoTip1": "Daylight, in the shade, no flash.",
+    "goodPhotoTip2": "A plain cloth or empty sack behind it.",
+    "goodPhotoTip3": "The whole batch, plus one close-up.",
+    "whyAskTitle": "Why we ask these questions",
+    "whyAskBody": "Your answers become labels for the photos. With a price, they show how quality affects price, and help train a quality model later.",
+    "onlyPriceTitle": "Only want to share a price?",
+    "onlyPriceBody": "Tell the chat what you sold. It checks the details with you, then sends it for review.",
+    "shareInChat": "Share a price in the chat",
+    "privacyTitle": "Your privacy",
+    "privacyBody": "No account needed. Your phone number is optional and only the team sees it. Location data is removed."
+  },
+  "voiceTab": {
+    "step1": "Record or upload voice note",
+    "toggleAria": "Toggle voice recording",
+    "tapToRecord": "Tap to Record",
+    "recording": "Recording...",
+    "tapToStop": "{{time}} · Tap to stop",
+    "orUpload": "Or upload audio file",
+    "uploadTitle": "Upload audio file",
+    "uploadHint": "MP3, M4A, WAV up to 10 MB",
+    "playAria": "Play or pause preview",
+    "step2": "Quick context",
+    "step2HintInline": ". Tap one answer in each row.",
+    "step2Hint": "Tap one answer in each row.",
+    "gumType": "Gum type",
+    "topic": "Topic of voice note",
+    "topicOpts": {
+      "priceReport": "Price report",
+      "qualityAdvice": "Quality / Advice",
+      "storageHarvest": "Storage / Harvest",
+      "other": "Other"
+    },
+    "market": "Market or place",
+    "dateRecorded": "Date of recording",
+    "step3": "Add more if you can",
+    "nameLabel": "Your name",
+    "namePlaceholder": "So we can credit you",
+    "phoneLabel": "Phone or WhatsApp",
+    "notesLabel": "Any written notes?",
+    "notesPlaceholder": "Type brief notes about your voice message...",
+    "canContact": "You can contact me about this audio recording.",
+    "submit": "Submit voice note →",
+    "success": "Thank you! Your voice note has been sent for review.",
+    "tipsTitle": "Tips for clear audio",
+    "tip1": "Speak clearly in Sudanese Arabic or your local dialect.",
+    "tip2": "Keep background wind and market noise to a minimum.",
+    "tip3": "State details clearly (market, price per qantar, gum type, or quality issue).",
+    "howHelpsTitle": "How voice helps",
+    "howHelpsBody": "Many producers share knowledge best by speaking. We transcribe and analyze audio to understand local market prices and quality questions across Sudan.",
+    "onlyPriceTitle": "Only want to share a price?",
+    "onlyPriceBody": "Tell the chat what you sold. It checks the details with you, then sends it for review.",
+    "shareInChat": "Share a price in the chat",
+    "privacyTitle": "Your privacy",
+    "privacyBody": "No account needed. Your phone number is optional and only the team hears it. Your audio will only be used to improve the Arabic advisor."
+  },
+  "priceTab": {
+    "step1": "Market and date",
+    "market": "Market or place",
+    "saleDate": "Date of sale or offer",
+    "step2": "Gum details and price",
+    "gumType": "Gum type",
+    "condition": "Condition",
+    "priceLabel": "Price got or offered",
+    "unitLabel": "Unit",
+    "quantityLabel": "Quantity / Amount",
+    "quantityPlaceholder": "e.g., 25 qantars or 1.2 tons",
+    "step3": "Source & optional details",
+    "saleType": "Sale type",
+    "saleTypeOpts": {
+      "sold": "Sold",
+      "offered": "Offered price"
+    },
+    "nameLabel": "Your name",
+    "namePlaceholder": "So we can credit you",
+    "notesLabel": "Notes or place of sale",
+    "notesPlaceholder": "e.g., sold at El Obeid auction, clean batch, dry",
+    "phoneLabel": "Phone or WhatsApp",
+    "canContact": "You can contact me to verify this price.",
+    "submit": "Submit price for review →",
+    "success": "Thank you! Your price report has been sent for review.",
+    "howVerifiedTitle": "How prices are verified",
+    "howVerifiedBody": "All submitted prices go to a human reviewer at the market. Approved prices are added to the official database. The AI never guesses or generates prices.",
+    "referenceTitle": "Recent reference",
+    "referenceBody": "El Obeid Hashab was 180,000–185,000 SDG/qantar on 21 Dec. Reporting prices helps fellow producers negotiate fairly.",
+    "privacyTitle": "Your privacy",
+    "privacyBody": "No account needed. Your phone number is only used by the review team if verification is needed. It is never shared or shown to the public."
+  },
+  "aboutPage": {
+    "heroTitle": "One shared price for",
+    "heroHighlight": "North Kordofan",
+    "heroDescription": "In Sheikan Locality and around El Obeid, gum arabic prices often travel by word of mouth. GumChainAI helps producers and traders know their harvest's real value and negotiate with confidence.",
+    "heroPoints": {
+      "point1": "Verified Hashab and Talha prices with their date, source, and report count.",
+      "point2": "Clear next steps before selling: clean and sort, dry longer, improve storage, or sell now.",
+      "point3": "Community price reports and gum photos reviewed by specialists before publishing."
+    },
+    "photoCaption": "Photos taken by our team · GumChainAI fieldwork in El Obeid",
+    "photoAlts": {
+      "hand": "Gum arabic held in hand",
+      "sacks": "Gum arabic stored in sacks",
+      "branch": "Gum arabic tear on acacia branch"
+    },
+    "whyTitle": "Why we are building this",
+    "stats": {
+      "noPrice": "Rarely or usually don't know prices before selling",
+      "soldEarly": "Sold earlier than they wanted because they needed money",
+      "noNegotiate": "Had very limited or no chance to negotiate",
+      "qualityPrice": "Say prices differ due to quality and sorting"
+    },
+    "trustTitle": "How GumChainAI is designed to stay trustworthy?",
+    "trust": {
+      "database": {
+        "title": "Prices come from the database",
+        "description": "El Obeid news, a market contact and approved producer reports. The AI never writes a price."
+      },
+      "rules": {
+        "title": "Rule-based quality advice",
+        "description": "Drying, cleaning, sorting, and storage advice is designed to follow expert-approved rules."
+      },
+      "sources": {
+        "title": "Answers with sources",
+        "description": "Answers come from reviewed documents and name their source. The chatbot says when it doesn't know."
+      },
+      "sms": {
+        "title": "SMS is planned, not available yet",
+        "description": "Today the prototype is a web chatbot. SMS for basic phones is future work."
+      }
+    },
+    "contactTitle": "Contact",
+    "contact": {
+      "whatsapp": "WhatsApp +249 91 234 5678",
+      "location": "El Obeid, North Kordofan"
+    },
+    "creditsTitle": "Photo credits",
+    "creditsBody": "All photographs taken by our project team during fieldwork in El Obeid, North Kordofan.",
+    "creditsCopy": "© GumChainAI Team · All rights reserved."
+  }
+}
